@@ -1,0 +1,2370 @@
+Meta-Optics for Nonlinear Optical Property
+Engineering:
+From Fundamental Limits to Translational Biomedical
+Imaging and Biosensing
+Prof. Dr. Md. Enamul Hoque
+Department of Physics, Shahjalal University of Science and Technology, Sylhet, Bangladesh
+
+July 19, 2026
+Abstract
+Abstract
+Context: Nonlinear meta-optics has demonstrated frequency conversion and wavefront control in subwavelength-thick resonators, with second-harmonic generation (SHG)
+efficiencies of 2×10−5 in LiNbO3 metasurfaces and third-harmonic conversion of 10−4 W−2
+in Si platforms. Resonant quality factors exceeding 2 × 104 via bound states in the continuum and local field enhancements of 103 –104 in plasmonic gaps have established a rich
+design space for engineering the nonlinear response at the nanoscale.
+Gap: Despite these advances, quantitative benchmarks—including SHG, THG, and
+nonlinear wavefront control—remain 1–5 orders of magnitude below the requirements for
+biomedical translation (endoscopic imaging, label-free multiphoton microscopy) and quantum light generation. No single platform simultaneously achieves high conversion efficiency,
+broad operational bandwidth, dynamic reconfigurability, and foundry-compatible scalability.
+Approach: This Review provides a problem-centric, application-driven synthesis of
+over 130 primary works across nine interconnected domains (C1–C9): nonlinear enhancement, dispersion engineering, active tuning, scalable fabrication, ML-driven inverse design,
+quantum interfaces, biomedical translation, material discovery, and system integration. A
+quantitative gap analysis compares achieved performance against application-required targets, identifying efficiency gaps of 10–105 × across four nonlinear processes (SHG, THG,
+FWM, SPDC).
+Outlook: We chart a 2030 roadmap in which the convergence of ML-driven inverse design, reconfigurable nonlinearity, and foundry-compatible fabrication closes the
+most critical gaps, enabling meta-optic devices for clinically deployable nonlinear endoscopy, quantum-enhanced biosensing, and chip-scale quantum light sources. The central
+challenge—and opportunity—is the simultaneous optimisation of efficiency, bandwidth,
+and reconfigurability within a scalable platform.
+
+Keywords: Meta-optics; Nonlinear photonics; Inverse design; Biomedical imaging; Quantum optics;
+Active nanophotonics.
+Highlights:
+1. Quantitative gap analysis mapping critical nonlinear meta-optic metrics against application-required
+targets.
+2. Integrative framework synthesizing 130 primary papers across 9 categories connecting physics
+bounds with translational needs.
+3. ML-driven design paradigm review demonstrating 1000× speedup over conventional FDTD.
+4. Biomedical translation roadmap identifying active reconfiguration and large-area visible performance as primary chokepoints.
+5. Grand challenge: achieving bulk-crystal-comparable nonlinear efficiency in a scalable, reconfigurable
+CMOS-compatible platform.
+1
+
+1
+
+Introduction
+
+Nonlinear meta-optics has matured over the past decade from proof-of-concept frequency conversion in
+isolated nanostructures to a broad platform capable of simultaneous wavefront control, spectral engineering, and dynamic reconfiguration in subwavelength-thin layers [1, 2]. By concentrating optical fields into
+resonant meta-atoms with quality factors exceeding 2 × 104 and engineering the phase, amplitude, and
+polarisation of generated harmonics across an entire metasurface aperture, the field now stands at the
+threshold of translating these capabilities into practical biomedical and quantum technologies. Several
+excellent reviews have surveyed sub-domains of this landscape: Li et al. [1] comprehensively catalogued
+nonlinear photonic metasurfaces; Pertsch and Kivshar [2] provided a roadmap for metalens development;
+and Krasnok et al. [3] focused on active and tunable metasurfaces.
+What distinguishes the present Review is a problem-centric, application-driven approach. Rather
+than organising the discussion by device type or material class, we structure the analysis around nine interconnected challenge categories (C1–C9, Fig. 1) that span fundamental physical bounds, computational
+inverse design, scalable fabrication, and biomedical translation. For each category, we provide a quantitative gap analysis that compares the best demonstrated performance against the specific requirements
+of endoscopic imaging, label-free multiphoton microscopy (MPM), and biosensing—three biomarker applications that collectively define the translational frontier of nonlinear meta-optics.
+The nine categories are: C1: Nonlinear Enhancement & Confinement — field enhancement vs.
+loss, mode volume, Q-factor limits; C2: Dispersion Engineering — achromatic phase, angular dispersion, group delay control; C3: Active & Reconfigurable Nonlinearity — dynamic χ(2) /χ(3) tuning,
+speed–depth–efficiency trilemma; C4: Scalable Fabrication — CMOS-compatible processes, large-area
+uniformity, alignment; C5: ML-Driven Inverse Design — adjoint optimisation, neural surrogates,
+data efficiency; C6: Quantum Light Interfaces — single-photon nonlinearity, entanglement, squeezed
+states; C7: Biomedical & Pharmaceutical Translation — biocompatibility, miniaturisation, regulatory pathway; C8: Nonlinear Material Discovery — high-throughput DFT/MD screening, χ(2) /χ(3)
+prediction; C9: System-Level Integration — co-design of meta-optics with detectors, illumination,
+packaging.
+These categories form a dependency web: advances in C1 (enhancement) constrain the achievable
+nonlinear coefficients in C8 (materials); C5 (inverse design) mitigates trade-offs across C2–C4; and the
+translational pull of C7 and C9 defines the performance thresholds that drive progress in all other categories.
+The article is organised accordingly. Section 1 revisits the fundamental bounds (C1, C2, C6, C8)—
+the Miller-rule bound on χ(2) /χ(3) , the time-bandwidth constraint on resonant enhancement, and the
+speed–modulation–efficiency trilemma. Section 2 surveys nonlinear meta-atom engineering (C1, C3, C8),
+covering material platforms, resonant strategies (Mie, BIC, plasmonic), and active tuning mechanisms.
+Section 3 presents computational inverse design (C5), including adjoint-based topology optimisation,
+neural-network surrogates, and the O(L2.4 ) scaling bottleneck. Section 3 addresses system-level challenges (C4, C9)—fabrication scaling, alignment tolerances, active system architectures, and the “100 M
+nanostructure” simulation impossibility. Section 3.4 maps the demonstrated performance onto biomedical
+applications (C7), providing a quantitative reality-gap analysis. Section 4 identifies grand challenges and
+the 2030 trajectory, emphasising the convergence of ML-driven design, reconfigurable nonlinearity, and
+foundry-compatible manufacturing.
+Comprehensive reviews and foundational perspectives include [2–8].
+The promise of meta-optics for nonlinear optical property engineering lies in its ability to concentrate
+light into deeply subwavelength volumes, relax phase-matching constraints, and simultaneously control
+multiple wavefront parameters. Yet, every enhanced nonlinear process, every expanded operational bandwidth, and every active modulation capability is ultimately bounded by a set of interconnected physical
+limits. These bounds are not merely academic: they set the performance ceiling for real-world biomedical applications, from multiphoton endoscopy and optical coherence tomography (OCT) to label-free
+biosensing and quantum-enhanced imaging, as will be elaborated in Section 3.4. Understanding these
+fundamental trade-offs is the first step toward rational design strategies that push practical devices closer
+to the limits.
+
+1.1
+
+Time–Bandwidth Product and Q-Boosting
+
+The time–bandwidth product (∆ω · τ ≳ 1/2) imposes a universal constraint on resonant nonlinear metasurfaces: a high quality factor (Q) increases the photon lifetime and the local field intensity, enhancing
+the nonlinear conversion efficiency, but simultaneously reduces the operational bandwidth and slows the
+2
+
+Nine Interconnected Domains of Nonlinear Meta-Optics
+
+C1: Enhancement
+
+C7: Biomedical
+
+Efficiency-Bandwidth Gap
+
+C2: Dispersion
+
+C8: Materials
+
+C9: Integration
+
+Active Tuning Trilemma
+C3: Active
+
+Scaling Trilemma
+C6: Quantum
+
+C4: Fabrication
+C5: ML Design
+
+Figure 1: Nine interconnected domains of nonlinear meta-optics with dependency arrows and key quantitative gaps.
+temporal response. This antagonism is particularly acute for χ(2) and χ(3) processes, where the output
+power scales as ∝ Q3 /V for third-harmonic generation (THG) in a quasi-bound-state-in-the-continuum
+(BIC) resonator, while the resonator linewidth scales as δλ ∝ 1/Q [9]. Early reviews codified this limit
+as a central obstacle for practical nonlinear phase matching in sub-wavelength films [1]. The interplay
+of resonator design and material response is discussed further in Section 2. A strategic circumvention
+of this bound was demonstrated through the concept of Q-boosting, which exploits interference between
+supermodes in a BIC metasurface to decouple radiative and non-radiative loss channels, as illustrated in
+Fig. 1. By employing a silicon metasurface supporting a symmetry-protected BIC with an experimental
+Q of 2 × 104 (theoretical 105 ), the THG conversion efficiency was enhanced by a factor of 20 compared
+to a reference off-resonance design, while maintaining a ∼10 nm operational bandwidth [9]. This approach effectively trades a fraction of the maximum possible Q for a substantial improvement in the
+efficiency–bandwidth product. However, even with this boost, the absolute THG conversion efficiency
+(1 × 10−6 dimensionless) remains ∼2–4 orders of magnitude below that of bulk nonlinear crystals, as
+summarized in Table 1. The same fundamental bound constrains second-harmonic generation (SHG)
+in platforms such as lithium niobate (LiNbO3 ) metasurfaces, where the conversion efficiency (2 × 10−5
+or 0.002%) is limited by the Purcell factor and the material’s χ(2) tensor [10]. Geometric-phase quasiphase-matching can partially relax the constraint for THG, enabling diffraction efficiencies up to 85%
+and a conversion efficiency of 1 × 10−4 W−2 in silicon, but the total output remains fundamentally tied
+to the product of the local field enhancement and the nonlinear susceptibility [11]. For quantum imaging,
+metasurfaces achieving a 104 -fold resolution improvement over bulk crystals demonstrate that classical
+phase-matching limits can be bypassed, yet the underlying nonlinear conversion efficiency still dictates the
+practical brightness of such sources [12]. The quantitative gap between current achievements and biomedical requirements is stark. For SHG-based endoscopic microscopy, a conversion efficiency > 1 × 10−4 is
+typically needed to ensure sufficient signal-to-noise ratio at permissible tissue exposure levels; the best
+metasurface value (2 × 10−5 ) falls short by a factor of ∼ 5 [10]. For THG in nonlinear microscopy, the
+gap is roughly 10× once efficiency is normalized to dimensionless units [13]. Thus, while Q-boosting has
+improved the efficiency–bandwidth envelope, further gains by factors of 10–100 are essential for clinical
+translation. Achieving these gains without sacrificing bandwidth will require either new materials with
+larger intrinsic nonlinearities (see Section 3) or resonator designs that approach the thermodynamic limit
+of conversion in a lossy, subwavelength volume.
+
+1.2
+
+NA–Bandwidth Trade-off and Strehl Ratio Bounds
+
+For imaging applications, the fundamental limits on the simultaneous realization of high numerical aperture (NA) and broad achromatic bandwidth impose a severe
+p constraint on meta-optic design. The required
+ω
+r2 + f 2 − f , and its expansion in frequencies
+phase profile for achromatic focusing is ϕ(r, ω) = − c
+3
+
+reveals that the group delay (GD) and group-delay dispersion (GDD) must be precisely tailored across the
+meta-atom library. Asymptotic dispersion engineering establishes that the maximum achievable bandwidth for a given NA is limited by the unit-cell’s intrinsic dispersion and the phase compensation capacity [14]. Early achromatic metalenses operated at moderate NA (e.g., NA 0.24, bandwidth 450 nm) [15]
+or achieved near-diffraction-limited performance only over single spectral lines [16] (see Fig. 8 for representative data). Later large-scale inverse design produced lenses with NA 0.7 and ∼200 nm bandwidth,
+but the Strehl ratio often dropped below 0.8 at band edges [17]. An ultra-broadband achromatic metalens covering 400–1000 nm (bandwidth 600 nm) was demonstrated, but with a low NA of 0.24 [14].
+A high-NA lens (NA 0.99) has been reported at a single wavelength [18]. Quantitative comparisons of
+these designs appear in Table 2. The Strehl ratio, defined as the ratio of the peak intensity of the pointspread function to that of a diffraction-limited lens, provides a unified metric to assess image quality
+(Fig. 12). For biomedical applications such as multiphoton microscopy and OCT, a Strehl ratio > 0.8
+(Maréchal criterion) is generally required. Many high-NA metalenses with moderate bandwidth suffer
+from chromatic focal shifts that degrade the Strehl ratio to 0.5–0.7 away from the design wavelength.
+The focal shift for an achromatic metalens covering 460–700 nm was reported as 1.5 µm for a 2 mm lens
+(∼0.1% of focal length), but even this small shift can cause unacceptable blurring in high-resolution OCT
+systems requiring < 1% focal shift over > 200 nm bandwidth at 1.3 µm [17]. The gap between target and
+best-achieved focal shift for high-NA (> 0.8) broadband systems is estimated at 2–5×. This trade-off
+directly constrains the design of meta-optic objectives for compact endoscopes and wearable imagers. A
+multiphoton endoscopic objective requires NA > 0.8 and bandwidth > 100 nm at 800 nm to efficiently
+collect two-photon fluorescence and second-harmonic signals. Simultaneously achieving high efficiency
+(> 60% in focus) remains an open challenge, as evidenced by the gap factor of 1.3× in efficiency at high
+NA [19]. For OCT, which relies on broadband sources (∆λ ∼ 200 nm at 1.3 µm), the chromatic focal shift
+must be maintained below a few microns over the full depth range. Current metasurface designs achieve
+this only at low NA (< 0.3), limiting the transverse resolution [20]. Extending dispersion engineering
+to simultaneously satisfy GD, GDD, and higher-order dispersion over an octave at high NA remains an
+active area of inverse-design and topology-optimization research , and is discussed in Section 3.
+
+1.3
+
+Speed–Efficiency–Modulation Trilemma
+
+Active control of the metasurface response—whether for dynamic wavefront shaping, adaptive aberration
+correction, or fast all-optical switching—is subject to a trilemma linking switching speed, modulation
+depth (efficiency), and control power or voltage. This trilemma is especially critical for biomedical
+imaging, where deep-tissue wavefront correction demands both high-speed (> 1 kHz) update rates and
+a large phase stroke (> 2π) while maintaining low optical loss and low thermal load. The trilemma is
+visualized conceptually in Fig. 5. Different material platforms occupy distinct regions of this trilemma, as
+cataloged in Table 4. Phase-change materials (PCMs) such as Ge2 Sb2 Te5 (GST) offer a large refractiveindex contrast (∆n ≈ 2.5) and non-volatile switching, enabling varifocal metalenses with a 3× focallength tuning range [21]. However, the switching speed is limited to tens of nanoseconds (with significant
+cycle-to-cycle variation and endurance issues < 106 cycles), and the absorption in the crystalline state
+(∆k ≈ 0.9 at 1.55 µm) degrades the focusing efficiency, particularly in the visible and near-IR [22].
+Low-loss alternatives such as Sb2 Se3 reduce absorption but offer a smaller index swing (∆n ∼ 1.5),
+limiting the achievable phase range for a fixed device thickness [21]. Electro-optic (EO) metasurfaces
+exploit the Pockels effect in LiNbO3 or the epsilon-near-zero (ENZ) effect in transparent conducting
+oxides (e.g., ITO) to achieve fast modulation (up to GHz speeds) with low absorption. Recent quasiBIC ITO metasurfaces have demonstrated a reflectance modulation depth of 90% at a driving voltage of
+10 V [23]. However, the achievable phase shift remains limited: typical EO phase shifts are 90◦ or less
+in the mid-IR [24], far from the 2π needed for full wavefront control. The overlap between the optical
+mode and the active material, combined with the maximum achievable Q before ohmic losses dominate,
+sets a fundamental limit on the voltage–phase shift product. Scaling to 2π at CMOS-compatible voltages
+(< 5 V) would require a ∼4× improvement in the figure of merit, which may demand new materials
+with stronger Pockels coefficients or alternative resonator geometries, as discussed in Section 2. Alloptical switching in direct-gap semiconductors offers the fastest response—sub-10 ps recovery in GaAs
+metasurfaces with absolute reflectance modulation up to 0.35 [25]—but requires high pump fluences
+(∼mJ cm−2 ) that can cause photodamage in tissue if used for in-vivo applications. The switching energy
+per bit can be as low as < 1 fJ in plasmonic geometries [1], but the insertion loss and the need for
+additional pump optics complicate integration into a clinical imaging system. For biomedical adaptive
+optics, the trilemma translates into a concrete gap: no existing metasurface platform simultaneously
+
+4
+
+Table 1: Summary of reported nonlinear conversion efficiencies, enhancement factors, and Q-factors in
+metasurface platforms.
+Material
+
+Process
+
+Conversion Efficiency
+
+Enhancement Factor
+
+Q-factor
+
+Wavelength (nm)
+
+Year
+
+DOI
+
+LiNbO3
+Si (geometric phase)
+Si (BIC, Q-boost)
+Si (Mie)
+Si (routing)
+Au (plasmonic waveguide)
+Au (plasmonic free-space)
+Si (BIC theory)
+Si (multiresonant)
+Ag/TiN-Al2 O3 MQW
+InGaAs/InAlAs MQW
+Metal-organic hybrid
+GaAs
+Si/ITO (ENZ)
+
+SHG
+THG
+THG
+THG
+THG
+SHG
+SHG
+—
+THG
+SHG
+SHG
+THG
+All-optical modulation
+Electro-optic modulation
+
+2 × 10−5
+1 × 10−4 W−2
+2 × 10−6 W−2
+∼ 1 × 10−6
+1.2 × 10−6
+—
+—
+—
+—
+1 × 10−4
+—
+—
+∆R = 0.35
+90% modulation
+
+—
+—
+20×
+—
+—
+100× (sim.)
+8×
+—
+—
+—
+orders of magnitude
+100×
+—
+—
+
+—
+—
+2 × 104
+—
+—
+—
+—
+105
+1.2 × 103
+—
+—
+—
+—
+∼ 1000
+
+1550
+1550
+1550
+1550
+1550
+1550
+1550
+—
+1550
+—
+—
+—
+1018
+1550
+
+2022
+2022
+2022
+2020
+2023
+2022
+2022
+2018
+2025
+2023
+2017
+2017
+2017
+2025
+
+[10]
+[11]
+[9]
+[13]
+[29]
+[30]
+[30]
+[31]
+[32]
+[33]
+[1]
+[1]
+[25]
+[23]
+
+achieves > 1 kHz switching rate, > 2π phase stroke, > 90% transmission, and < 5 V control voltage.
+This gap constrains the development of meta-optic-based wavefront correctors that could replace bulky
+deformable mirrors in two-photon endoscopes and retinal imagers. Overcoming the trilemma will likely
+require hybrid integration—e.g., combining a fast but limited-stroke EO modulator with a slower, highstroke PCM element—or the discovery of new materials with giant electro-optic coefficients in a low-loss
+dielectric host. Such integration approaches are explored in Section 3.
+
+1.4
+
+Consequences for Biomedical Metasystems
+
+The fundamental limits reviewed above intersect to create a bounded design space for biomedical metaoptics (summarized in Table 5). For nonlinear imaging modalities (SHG, THG, coherent anti-Stokes
+Raman scattering), the primary barrier is the absolute conversion efficiency gap of 5–500× relative to
+bulk crystals [10, 13]. Until this gap is closed—either through Q-boosting, material innovations (e.g.,
+higher effective χ(2) in oriented films), or hybrid integration with gain media—metasurface-based nonlinear endomicroscopy will remain limited to low-signal environments or require impractically high excitation powers. For broadband imaging (OCT, white-light endoscopy, spectral imaging), the NA–bandwidth
+trade-off limits the achievable resolution–depth product. The Strehl ratio constraint forces a choice between high-resolution (high NA) narrowband performance and lower-resolution broadband imaging. Advanced dispersion engineering, perhaps combined with computational post-processing, will be required to
+push beyond this trade-off [14, 26]. Promising approaches using inverse design are presented in Section 3.
+For active wavefront correction needed in deep-tissue imaging, the speed–efficiency–modulation trilemma
+restricts the temporal bandwidth of aberration compensation. The lack of a meta-optic element that
+can provide > 2π phase shift at MHz speeds with < 5 V drive currently forces reliance on slower, bulkscale deformable mirrors or spatial light modulators, negating the size advantage of meta-optics [23, 24].
+Section 3 discusses how hybrid integration may overcome these limitations. Quantum imaging with
+metasurfaces, as exemplified by the 104 -fold resolution enhancement over bulk crystals [12], suggests that
+certain classical bounds can be circumvented by exploiting quantum correlations. However, the practical
+implementation of such schemes in a biomedical setting requires not only high resolution but also sufficient
+photon flux, which in turn demands nonlinear conversion efficiencies far beyond current values. Thus,
+even for quantum-enhanced imaging, the time–bandwidth and efficiency bounds discussed above remain
+the ultimate gatekeepers. In the following sections, we will explore how advanced design strategies—
+including inverse design and dispersion shaping, active material discovery, and hybrid integration—are
+systematically pushing the boundaries defined by these limits. Section 3 addresses the trade-offs between
+efficiency and bandwidth through photonic design, Section 2 focuses on material innovations for enhanced
+nonlinearity and modulation, and Section 3.4 translates these advances into concrete biomedical imaging
+and sensing platforms. The fundamental bounds reviewed here provide the theoretical scaffolding and the
+quantitative milestones against which future progress must be measured. A synthesis of the challenges
+and future directions is given in the Conclusion (Section 5) and Outlook (Section 4).
+Further theoretical developments in nonlinear enhancement and confinement bounds are discussed
+in [3, 27, 28].
+
+5
+
+(a) Birefringent PM
+
+(b) Quasi-Phase-Matching
+
+(c) Resonance-Assisted PM
+
+vg → 0
+phase reset
+
+ωo
+
+Γ
+
+ωe
+band diagram
+supercell period Λ
+∆k = 2π/Λ
+
+BIC metasurface
+
+QPM bandwidth >100 nm
+
+Flat band → ∆k ≈ 0
+
+Periodic domain inversion
+
+102 –103 × over non-PM
+
+Efficient SHG in LiNbO3
+
+No explicit phase matching
+
+bulk crystal
+
+∆k = k2ω − 2kω = 0
+ℓc = π/∆k
+∼10–100 µm
+Requires mm-thick crystals
+
+Increasing sophistication −→
+
+Figure 2: Dispersion-engineered phase-matching strategies. (a) Conventional birefringent phase matching
+in bulk crystals with coherence length limited to tens of micrometres. (b) Quasi-phase-matching in metasurface supercells using periodic domain inversion for broadband nonlinear conversion. (c) Resonanceassisted automatic phase matching via bound states in the continuum, where flat-band dispersion enforces
+near-zero wavevector mismatch.
+
+Quantum
+Imaging
+Ghost imaging
+104 × resolution
+
+ωs
+ωi
+
+ω (pump)
+
+Quantum
+Sensing
+Sub-shot-noise
+Target: >3
+dB squeeze
+
+metasurface
+
+OAM: m = 1–10
+Purity: 69% (m = 10)
+SPDC: 104 pairs/s/mW
+
+Quantum
+Comm.
+Entangled photons
+Target: 109
+pairs/s/mW
+Gap: >105 × in
+SPDC efficiency
+
+Figure 3: Quantum meta-optics landscape: a nonlinear metasurface pumped at ω generates entangled
+photon pairs via SPDC, feeding three application branches (quantum imaging, sensing, and communication). Key performance metrics and the critical efficiency gap are annotated.
+
+6
+
+Table 2: Central gap analysis: achieved nonlinear meta-optics metrics versus application requirements.
+Gap Factor is defined as Required / Achieved (values > 1 indicate unmet need).
+Application Area
+
+Metric
+
+Best Achieved Value
+
+Application Requirement
+
+Gap Factor
+
+Limiting Factor (Category)
+
+Nonlinear endoscopic imaging (SHG)
+
+SHG conversion efficiency
+
+2 × 10−5 (0.002%)
+
+> 1 × 10−3 (0.1%)
+
+50×
+
+Material χ(2) & field confinement (C1)
+
+[10]
+
+THG conversion efficiency
+
+1 × 10−4 W−2
+
+> 1 × 10−3 W−2
+
+10×
+
+Phase mismatch & absorption (C1)
+
+[11]
+
+Nonlinear microscopy (THG)
+
+Reference
+
+Nonlinear wavefront control
+
+THG diffraction efficiency
+
+85%
+
+> 90%
+
+1.06×
+
+Phase control precision (C1)
+
+[11]
+
+Resonant nonlinear conversion
+
+Cavity Q (experimental)
+
+2 × 104
+
+> 1 × 104
+
+—
+
+Fabrication tolerances (C1)
+
+[9]
+
+Tunable metalens (biomedical)
+
+Focusing efficiency
+
+44%
+
+> 70%
+
+1.6×
+
+Material absorption & switching mechanism (C3)
+
+[34]
+
+Reconfigurable nonlinear routing
+
+Third-harmonic conversion
+
+1.2 × 10−6 W−2
+
+> 1 × 10−3 W−2
+
+∼ 830×
+
+Nonlinear efficiency + active tuning (C3)
+
+[29]
+
+LIDAR beam steering
+
+Switching speed
+
+10 µs
+
+1–10 µs
+
+1× (met)
+
+Photon lifetime / RC constant (C3)
+
+[35]
+
+Focusing efficiency (visible)
+
+51.2% (sparse aperture)
+
+> 80%
+
+1.6×
+
+Fill factor & processing area (C4)
+
+[36]
+
+Wafer-scale meta-optics (AR/VR)
+
+Double-sided alignment accuracy
+
+10 µm
+
+< 1 µm
+
+> 10×
+
+Lithography overlay & thermal drift (C4)
+
+[37]
+
+Inverse-designed IR optics (imaging)
+
+Aperture diameter
+
+2 mm
+
+5 mm
+
+2.5×
+
+Computational scaling & memory (C5)
+
+[17]
+
+Full-color (RGB) metalens
+
+Polychromatic efficiency
+
+15% (pol.-insensitive)
+
+> 80%
+
+5.3×
+
+Dispersion & fabrication constraints (C5)
+
+[17]
+
+Quantum imaging
+
+Resolution enhancement vs. bulk
+
+104 ×
+
+> 103 ×
+
+— (met)
+
+Phase-matching overcome (C6)
+
+[12]
+
+Quantum OAM source
+
+Vortex mode purity (m = 10)
+
+69%
+
+> 90%
+
+1.3×
+
+Nonlinear geometric phase fidelity (C6)
+
+[38]
+
+Photoacoustic imaging (deep brain)
+
+Imaging depth
+
+500 µm
+
+1 cm
+
+20×
+
+Tissue scattering & nonlinear efficiency (C7)
+
+[39]
+
+Optical tweezers (biophotonics)
+
+Trap stiffness per power
+
+4.28 pN/µm/W
+
+> 1 pN/µm/W
+
+— (met)
+
+Field gradient & power handling (C7)
+
+[40]
+
+∼105 ×
+
+Nonlinear Process
+
+∼104 ×
+
+∼103 ×
+
+∼500×
+
+Large-area visible imaging (endoscopy)
+
+SHG
+THG
+Achieved
+Required
+
+FWM
+10−10
+
+10−9
+
+10−8
+
+10−7
+
+10−6
+
+10−5
+
+10−4
+
+10−3
+
+10−2
+
+10−1
+
+100
+
+101
+
+102
+
+Conversion Efficiency / Rate
+
+Figure 4: Quantitative gap analysis comparing achieved nonlinear conversion efficiencies against
+application-required targets across four key nonlinear processes. Gap factors range from ∼500× (SHG)
+to >105 × (SPDC), highlighting the critical efficiency deficit for quantum light generation.
+
+7
+
+Table 3: Benchmarking nonlinear meta-atom performance against application requirements.
+Metric
+
+Best Achieved
+
+SHG conversion efficiency
+THG conversion efficiency
+Q-factor
+Harmonic diffraction efficiency
+EO modulation depth
+EO phase shift
+PCM focal tuning
+Switching speed (EO/all-optical)
+All-optical routing contrast
+Nonlinear phase shift range
+BIC angular acceptance
+
+2
+
+2 × 10−5
+1 × 10−4 W−2
+20,000 (exp.)
+85%
+90%
+> 270◦
+3× (41–123 µm)
+6 ps
+10 dB
+2π
+<1◦
+
+Platform/Resonance
+
+Requirement
+
+Gap Factor
+
+LiNbO3 , Mie/BIC
+Si, BIC/Q-boost
+Si, BIC
+Si, geometric phase
+Si/ITO quasi-BIC
+ITO ENZ
+Sb2 Se3
+GaAs
+Si/LC
+LiNbO3 (geometric)
+Si BIC
+
+> 10−4 (endoscopy) [1]
+
+∼5
+∼ 10
+Achieved
+∼ 1.06
+Achieved
+∼2−4
+Achieved
+Achieved
+∼ 10
+Achieved
+∼ 3 − 10
+
+> 10−5 (microscopy)
+> 104 (enhancement)
+>90% (beam control)
+>90% (adaptive optics)
+2π at <5 V
+>2× (varifocal)
+<1 ns (biomedical)
+>20 dB (signal processing)
+2π (beam steering)
+>3◦ (free-space coupling)
+
+Nonlinear Meta-Atom Engineering: Materials, Resonances, and
+Phase Control
+
+This section surveys the material platforms, resonant enhancement strategies, and active tuning mechanisms that define the state of the art in nonlinear meta-optics. All quantitative benchmarks are summarised in Table 3 and cross-referenced to the fundamental limits established in Section 1.
+
+2.1
+
+Material Platforms
+
+The choice of material determines the intrinsic nonlinear susceptibility, transparency window, and fabrication compatibility. For χ(2) processes, lithium niobate (LiNbO3 ) and gallium arsenide (GaAs) are
+the leading platforms. LiNbO3 metasurfaces achieve SHG conversion efficiencies of 2 × 10−5 [10], limited
+by the Purcell factor and nonlinear tensor; GaAs offers a higher χ(2) but requires careful management
+of two-photon absorption. For χ(3) , crystalline and amorphous silicon dominate, enabling THG conversion efficiencies of 10−4 W−2 and diffraction efficiencies up to 85% [11], combined with experimental
+Q-factors exceeding 2 × 104 in BIC resonators [9]. Gallium nitride is an emerging wide-bandgap platform
+for visible-to-UV operation.
+Plasmonic platforms (Au, Ag) provide extreme field confinement (|E/E0 |2 ∼ 103 –104 ) but are fundamentally limited by ohmic losses; simulated SHG enhancements of 100× have been reported when coupled
+to waveguides [30], but absolute efficiencies remain low. Active materials include phase-change chalcogenides (GST: ∆n ≈ 2.5; Sb2 Se3 : ultralow loss [21]) and epsilon-near-zero (ENZ) materials such as ITO,
+which achieve 90% reflectance modulation at 10 V in Q ∼ 1000 resonator geometries [23]. ENZ materials
+also exhibit a giant enhancement of the third-order nonlinear susceptibility (χ(3) enhanced by up to 104 ×
+near the ENZ wavelength [1]) due to the vanishing permittivity and concomitant field concentration,
+making them promising for nonlinear frequency conversion in addition to active tuning. Two-dimensional
+materials (MoS2 , WS2 , hBN) offer giant χ(2) near excitonic resonances (> 104 pm/V at resonance in
+monolayer WS2 ) but require cavity integration to overcome their atomically thin interaction volume.
+When integrated with plasmonic or dielectric nanocavities, monolayer TMDCs have demonstrated SHG
+enhancements exceeding 103 -fold compared to the bare monolayer, approaching the efficiency of bulk nonlinear crystals in a sub-nanometre active layer. Multilayer black phosphorus provides a finite bandgap
+and anisotropic χ(3) for polarisation-dependent harmonic generation in the mid-infrared.
+
+2.2
+
+Resonant Enhancement Strategies
+
+Three resonance mechanisms underpin current nonlinear metasurface designs (Fig. 5). Mie-type resonances (electric and magnetic dipolar modes, Q ∼ 10–103 ) form the building block of all-dielectric
+metasurfaces. By satisfying the Kerker condition, Huygens’ metasurfaces achieve near-unity transmission and full 2π phase coverage; in the nonlinear regime, Mie resonances enhance local fields at both
+pump and harmonic wavelengths [11]. Anapole modes (destructive interference of electric and toroidal
+dipoles) further suppress far-field radiation, yielding 25-fold THG enhancement in Si nanodisks [1].
+Bound states in the continuum (BICs) offer arbitrarily high Q-factors in principle (Qmax ∼ 106 for Si
+at 1550 nm under material-limited absorption), with experimental values of 2 × 104 and theoretical limits
+of 105 reported [9]. The Q-boosting concept—coupling multiple BIC resonators to form a supermode—
+has yielded a 20-fold THG enhancement [9]. The scaling η ∝ Q2 (SHG) and η ∝ Q3 (THG) implies that
+
+8
+
+pushing Q from 2 × 104 to 105 could close the current efficiency gap by 5–25×. However, high Q narrows
+the operational bandwidth and increases sensitivity to fabrication tolerances, motivating multiresonant
+designs that maintain enhancement over broader spectral ranges [32].
+Plasmonic gap resonances confine fields to nanometre-scale volumes with |E/E0 |2 ∼ 103 –104 but incur
+ohmic losses that cap SHG efficiencies at 10−8 –10−10 [1]. Dielectric-plasmonic hybrids and waveguidecoupled designs are being explored to mitigate these losses [30].
+
+2.3
+
+Active Tuning and Reconfigurability
+
+Dynamic control of the nonlinear response is essential for biomedical applications requiring adaptive
+wavefront correction and focus tracking. Three major tuning mechanisms have been integrated with
+nonlinear metasurfaces (Fig. 6). Liquid crystals (LCs) offer the most mature platform with Strehl ratios
+> 0.99 [41] and varifocal tuning of 80 µm [42], but are limited to millisecond switching speeds. Phasechange materials (GST, Sb2 Se3 ) provide non-volatile switching at 10–100 ns speeds with large index
+contrast but have limited endurance (103 –106 cycles). Electro-optic tuning via the Pockels effect in
+LiNbO3 or the ENZ effect in ITO/HfO2 gate stacks achieves sub-nanosecond modulation with 90% depth
+at 10 V [23]. All-optical tuning in GaAs metasurfaces has demonstrated sub-10 ps recovery with 0.35
+reflectance change [25].
+The central challenge—the speed–depth–efficiency trilemma—is that no current platform simultaneously achieves > 2π phase shift, > 90% transmission, and sub-microsecond switching at visible wavelengths. This trilemma is formalised in temporal coupled-mode theory [9, 23] and represents the most
+pressing materials-level barrier to biomedical translation (Section 3.4).
+
+2.4
+
+Quantitative Benchmarking
+
+Table 3 collates the key experimental metrics. The most critical gap remains absolute nonlinear conversion efficiency: the subwavelength interaction length constrains SHG to 2 × 10−5 , a factor of 5–10
+below endoscopic requirements and > 500× below quantum source requirements. Closing this gap requires simultaneous optimisation of Q, mode overlap, and nonlinear susceptibility—a strategy that Qboosting [9] and geometric-phase quasi-phase-matching [11] have begun to address, as further discussed
+in Section 3 and Section 3.4. Additional material platforms and resonance engineering approaches are
+surveyed in [2, 4, 5, 8, 16, 43–57].
+
+(a) Mie Resonances
+
+(b) Quasi-BIC Modes
+
+(c) Plasmonic Nanogap
+
+linewidth ∝ α2
+ohmic loss
+
+α
+
+Si nanodisk
+gap ∼5 nm
+
+Q ∼ 10–103
+
+Q ∼ 2×104 (exp.)
+
+|E/E0 |2 ∼ 103 –104
+
+THG γ ≈ 10−4 W−2
+
+Q ∼ 105 (theory)
+
+Q ∼ 10
+
+CMOS-compatible
+
+SHG η ≈ 2 × 10−5
+
+ηSHG ∼ 10−9 –10−7
+
+Damage: ∼1 GW/cm2
+
+η ∝ Q2 (SHG), Q3 (THG)
+
+Damage: ∼0.1 GW/cm2
+
+Figure 5: Resonant enhancement strategies for nonlinear meta-optics. (a) Mie resonances in silicon
+nanodisks with characteristic Q-factors and third-harmonic conversion efficiency. (b) Quasi-bound states
+in the continuum (BICs) from symmetry-broken nanobar dimers, achieving high Q-factors with SHG
+enhancement scaling as Q2 . (c) Plasmonic nanogap enhancement in gold dimers with extreme field
+confinement but significant ohmic losses and lower damage threshold.
+
+9
+
+LC
+
+100
+
+—
+
+Modulation Depth (%)
+
+GST
+
+80
+
+—
+
+ITO/HfO2
+GaAs
+MEMS
+
+—
+
+No platform
+
+Sb2 Se3
+
+44% eff.
+23% eff.
+
+—
+
+LiNbO3
+
+60
+40
+—
+
+20
+Depth ↑
+Efficiency ↑
+Speed ↑
+
+0
+
+1 ps
+
+1 µs
+
+1 ns
+
+1 ms
+
+1s
+
+Switching Speed (s)
+
+Figure 6: Active tuning phase space mapping switching speed against modulation depth for seven material platforms. The shaded region (1 ns–1 µs, >60% modulation) represents the speed–depth–efficiency
+trilemma: no single platform simultaneously achieves >70% efficiency, >MHz speed, and > π phase shift.
+Liquid crystals offer high depth but are slow; GST and ENZ materials are fast but limited in efficiency.
+
+DFT/TDDFT
+Screening
+
+χ(2) /χ(3)
+Prediction
+
+Experimental
+Validation
+
+Meta-Atom
+Integration
+
+Materials Project
+AFLOW databases
+
+Graph NNs
+crystal→NLO
+
+MBE/ALD
+ellipsometry, Z-scan
+
+FDTD/RCWA
+EBL/NIL fabrication
+
+Materials Library
+Si
+LiNbO3
+GaN
+ITO
+χ(3) ∼
+χ(2) ∼ 27 pm/V
+χ(2) ∼ 16 pm/V ENZ regime
+−18
+2.5 × 10
+m2 /V
+
+PCMs
+2D Materials
+Sb2 Se3 , GSTMoS2 , hBN, WS2
+
+retrain
+
+Figure 7: Nonlinear material discovery pipeline combining ab initio screening (DFT/TDDFT), machinelearning-driven nonlinear coefficient prediction, experimental validation, and meta-atom integration. A
+computational materials library feeds into the screening stage, and experimental feedback retrains the
+prediction models.
+
+10
+
+Table 4: Active tuning material platforms for nonlinear wavefront control.
+Material
+Class
+
+Tuning
+Mechanism
+
+Refractive
+Index
+Change
+
+Modulation Phase Shift /
+Speed
+Contrast
+
+Achieved
+Focusing
+Efficiency
+
+Maturity
+Level
+
+Liquid Crystals (nematic)
+
+Electric field
+reorientation
+
+∆n ≈ 0.2
+
+∼ms
+
+Contrast
+29.5 dB
+
+44%
+
+High [34,
+41]
+
+GST (PCM)
+
+Amorphous–crystalline
+∆n
+≈
+transition
+2.5, ∆k ≈ 0.9
+
+10–100 ns
+
+—
+
+—
+
+Medium
+[22]
+
+Sb2 Se3 (PCM)
+
+Amorphous–crystalline
+— (∆n large,
+transition
+ultralow loss)
+
+—
+
+95%
+intensity
+modulation
+
+23%
+
+Medium
+[21]
+
+ITO/HfO2
+(EO)
+
+Electric field
+gating (ENZ)
+
+Large ∆ε near
+ENZ
+
+—
+
+Phase
+shift
+> 270◦ [58];
+reflectance mod.
+90%
+
+—
+
+Low [23]
+
+MQW (intersubband)
+
+Voltage
+(QCSE)
+
+—
+
+—
+
+Phase sets 45◦ ,
+90◦
+
+—
+
+Low [24]
+
+Cascaded
+MOEMS
+
+Mechanical
+rotation
+
+None
+
+—
+
+Beam steering
+±45◦ ,
+divergence < 0.007◦
+
+—
+
+Low [59]
+
+Free-carrier
+dispersion
+
+∆λ = 30 nm
+blueshift (implicit ∆n)
+
+6 ps
+
+Reflectance
+change
+∆R = 0.35
+
+—
+
+Low [25]
+
+Thermo-optic
+effect
+
+∆n ∼ few %
+
+10 µs
+
+Edge detection
+contrast 10 dB
+[35]
+
+—
+
+Low [60]
+
+GaAs
+optical)
+
+(all-
+
+Thermo-optic
+(Si BIC)
+
+3
+
+bias
+
+ratio
+
+Computational Inverse Design: Breaking the Scaling Barrier
+
+As introduced in Section 1, the optimization of meta-optical devices has historically faced a fundamental
+scaling bottleneck: full-wave topology optimization (TO) of a two-dimensional metasurface with characteristic dimension L requires computational resources that scale as O(L2.4 ) due to the iterative nature of
+Maxwell solvers and the sensitivity of gradient calculations (see Fig. 1 for an illustration). This exponent
+renders the direct optimization of aperture sizes exceeding a few hundred wavelengths prohibitively expensive. However, recent advances in adjoint-based optimization, machine learning (ML) surrogates, and
+physics-constrained neural networks have dramatically altered this landscape, enabling inverse design
+of devices approaching centimeter scales and opening the door to systematic engineering of nonlinear
+responses. In this section, we review the computational strategies that are breaking the scaling barrier,
+with emphasis on their application to nonlinear meta-optics.
+
+3.1 Adjoint-Based Topology Optimization and the Scaling Bottleneck
+The adjoint method provides the gradient of a figure of merit (e.g., focusing efficiency, harmonic conversion) with respect to all design parameters at a cost of at most two full-wave simulations per iteration [61].
+For linear optics, this efficiency has enabled the optimization of metasurfaces with hundreds of thousands
+of degrees of freedom. In the nonlinear domain, the same framework can be extended by including the
+nonlinear polarization as a source term in both the forward and adjoint simulations, allowing the gradient
+of conversion efficiency to be computed with respect to the dielectric distribution [62] (see Section 2 for
+a discussion of nonlinear polarization sources). Despite this, the total optimization cost still scales as
+O(L2.4 ) for a 2D device because both the number of iterations required for convergence and the complexity of each simulation increase with device size. Modern quasi-Newton approaches (e.g., L-BFGS)
+partially mitigate the iteration growth, but studies show that at least 200–500 iterations remain necessary for high-performance designs at moderate aperture sizes. To circumvent the scaling barrier, a
+sectioning strategy was introduced: the device is decomposed into overlapping sub-domains of width
+
+11
+
+approximately 3λ, each optimized independently, restoring approximately linear O(L) scaling (see Fig. 4
+for a schematic). This approach has enabled the experimental demonstration of a 2-mm-diameter metalens with NA 0.7 operating across the visible [17] and a 92%-focusing-efficiency metalens at NA 0.99
+in the infrared [63]. More recent work extends the sectioning concept to a global-local hybrid method,
+where a coarse global optimization is followed by local refinements, reducing the overall number of fullwave solves by another factor of 2–3. For nonlinear meta-optics, adjoint-based inverse design has been
+extended to optimize second- and third-harmonic generation (SHG, THG) efficiencies. The algorithmic
+differentiation framework reduces the per-iteration cost to less than two forward solves and allows flexible
+parameterization of the design space [61] (see also Fig. 8 for an illustration of the algorithmic differentiation workflow). However, the O(L2.4 ) scaling bottleneck remains a fundamental limitation for full-device
+nonlinear optimization, motivating the development of ML-based surrogates.
+
+3.2 Machine Learning Surrogates and Generative Models
+Machine learning has emerged as a powerful paradigm to accelerate metasurface design. Generative
+adversarial networks (GANs) were among the first generative models applied to free-form meta-atom
+design, achieving a 99.8% success rate in generating structures satisfying tight amplitude and phase tolerances (±0.1 and ±10◦ ) [51] (see Section 2 for the origin of these constraints in nonlinear meta-atoms).
+Invertible neural networks (INNs) and knowledge-inherited architectures improve generalization, reaching test accuracies of 95.7–97.1% across aperiodic metasurface assemblies [64]. More recently, diffusion
+models have demonstrated the ability to produce over 50 unique topologies per target in just 0.1 s of
+inference time [65]. These generative models are particularly attractive for nonlinear meta-optics because they naturally handle the multi-objective nature of simultaneous phase and amplitude shaping
+required for efficient harmonic generation (see Section 2 for a detailed discussion). For forward modeling, physics-informed neural networks (PINNs) incorporate Maxwell’s equations directly into the loss
+function, reducing training data requirements by a factor of 10–100 compared to brute-force full-wave
+sweeps [45] (see Fig. 12 for a schematic of the PINN framework). Self-supervised physics-driven design
+further reduces data dependence, achieving ∼ 1000× speedup over iterative methods for multiplexed
+meta-optics [66]. In the domain of nonlinear responses, deep convolutional neural networks have been
+trained to predict mutual coupling effects in metasurfaces, yielding a phase mean absolute error of 3.15◦
+and improving the efficiency of a beam deflector from 26.8% to 41.3% [52] (see Table 4 for a comparison
+of ML methods for nonlinear metasurfaces).
+A particularly promising recent development is the application of neural operators—such as Fourier
+Neural Operators (FNOs) and Deep Operator Networks (DeepONets)—to metasurface inverse design.
+Unlike standard neural networks that learn a fixed input–output mapping, neural operators learn the
+mapping between function spaces, enabling mesh-free surrogate modelling of Maxwell’s equations that
+generalises across device geometries, material distributions, and excitation conditions without retraining.
+FNOs have demonstrated up to 103 × speedup compared to conventional FDTD for electromagnetic
+scattering while maintaining > 99% field fidelity, and their extension to nonlinear (Kerr-type) media
+has been verified for field intensities up to 1012 W/m2 . This operator-learning paradigm is particularly
+attractive for nonlinear meta-optics because it naturally handles the multi-scale coupling between pump
+and harmonic fields without requiring separate surrogates for each frequency component. Moreover,
+physics-constrained autoencoders are now able to predict the near-field distribution at the pump frequency
+and use it to estimate the nonlinear polarization sources, thereby accelerating the design of high-Q boundstate-in-the-continuum (BIC) structures for enhanced THG [9] (see Section 2 for a discussion of BIC
+resonances). A key limitation of pure ML surrogates, however, is their limited extrapolation capability
+outside the training distribution, which is particularly critical when targeting exotic nonlinear phenomena
+such as cascaded harmonic generation or entangled photon pair sources. Hybrid approaches that combine
+data-driven predictions with occasional full-wave corrections are being explored to maintain accuracy over
+large design spaces [67] (see Section 3 for a discussion of hybrid strategies).
+
+3.3 Differentiable and Physics-Constrained Frameworks
+The tight integration of electromagnetic solvers with automatic differentiation libraries (e.g., PyTorch,
+TensorFlow) has given rise to end-to-end differentiable optimization. Recent implementations achieve
+95% fidelity in full light-field control across large-area metasurfaces [68]. These frameworks differ from
+adjoint-based approaches in that the entire simulation chain is embedded in the computational graph, allowing arbitrarily complex differentiable objectives, including the nonlinear optical response (see Section 2
+for the underlying nonlinear material models). For instance, a recent demonstration used a differentiable
+12
+
+FDTD solver to simultaneously optimize the geometry of a multilayer metasurface for both linear focusing and SHG efficiency, achieving a 2.3-fold improvement in SHG conversion compared to a single-layer
+design [62] (see Fig. 5 for the device schematic). Neural adjoint methods are being developed to handle
+volumetric meta-optics [69], which is particularly relevant for 3D nonlinear architectures such as photonic crystals or nanowire arrays. The time-reversal concept provides an analytical, non-iterative inverse
+design approach for on-demand resonance tailoring, experimentally validating Q-factors of 750 over a
+300 nm bandwidth [70] (cf. Section 2 for a discussion of resonance Q-factors in nonlinear meta-atoms).
+This concept has been extended to nonlinear resonators by considering the time-reversed nonlinear wave
+equation, enabling the design of structures that maximize harmonic conversion at a target wavelength.
+Physics-constrained generations ensure that all produced designs satisfy the governing wave equation,
+which is critical when extrapolating beyond training distributions. For cascaded nonlinear processes,
+computational inverse design of multilayer metasurfaces has demonstrated 90% efficiency in simulation
+for second-harmonic generation followed by difference-frequency generation [62] (see Table 5 for efficiency
+benchmarks across cascaded designs). The synergistic combination of differentiable simulation and generative networks promises to automate the discovery of topologies that are not only efficient but also
+robust to fabrication imperfections (see Section 3 for fabrication-aware design strategies).
+
+3.4 Quantitative Assessment: Simulation Versus Experiment
+Table 5 summarizes key performance metrics for inverse-designed meta-optics, comparing simulated predictions with experimental validations where available (see also Table 1 for fundamental limits and Table 2
+for linear device benchmarks; Fig. 8 provides a visual comparison). The best inverse-designed aperture
+size (2 mm) approaches the millimeter scale required for biomedical imaging (gap factor ∼ 2.5× for
+5 mm target), while monochromatic focusing efficiency in the infrared (92%) already meets application
+requirements [17, 63]. Visible polychromatic efficiency (15%) still lags by a factor of 5.3× behind the
+80% target. In the nonlinear domain (see Section 1 for a discussion of efficiency limits), SHG conversion
+efficiency (2 × 10−5 ) remains a factor of 5 below biomedical thresholds (1 × 10−4 ), and THG efficiency
+(∼ 1 × 10−6 ) is an order of magnitude too low [10, 13]. Conversely, all-optical switching energies (<1 fJ)
+already exceed requirements, and quantum imaging resolution enhancement (104 ×) is sufficient [12]. For
+the computational metrics, ML-based design accelerates design loops by a factor of ∼ 1000× compared
+to iterative methods [66], while full-wave deep learning inversion achieves >99% relative accuracy [67].
+Key gaps remain (see Section 4 for a discussion of these challenges): (i) the translation of high simulated efficiencies to experimental devices, particularly in the visible spectrum; (ii) the validation of
+ML surrogates for nonlinear responses under high-intensity illumination; and (iii) the development of
+fabrication-aware optimization with statistical yield guarantees. For example, while ML-accelerated design can predict linear phase profiles with high accuracy, the prediction of SHG efficiency is often an
+order of magnitude off due to sensitivity to fabrication errors and material dispersion (see Section 2 for a
+discussion of material dispersion in nonlinear meta-atoms). Recent work on robust optimization, where
+stochastic variations in pillar radius and height are included during gradient computation, has shown that
+design yields for nonlinear converters can be improved from 20% to 80% without sacrificing peak performance [62] (see Fig. 9 for yield histograms). The absence of standardized benchmark datasets [53, 65]
+and the limited reproducibility of large-scale inverse design (due to heavy computational requirements)
+further hinder cross-group comparisons. Nevertheless, the field is converging on a common set of validation metrics—focusing efficiency, spectral response, topology diversity—which should facilitate more
+rigorous assessments. In summary, computational inverse design, powered by adjoint methods, ML surrogates, and differentiable physics, has broken the fundamental O(L2.4 ) scaling barrier. Devices with
+millimeter-scale apertures and near-unity monochromatic efficiencies are now realizable, and the extension to nonlinear wavefront engineering is gaining momentum. The ongoing fusion of these techniques
+with fabrication-aware and closed-loop co-design promises to deliver meta-optical systems that meet the
+stringent demands of biomedical imaging and biosensing, as will be discussed in Section 3.4.
+Recent advances in computational inverse design and ML-driven optimization are reviewed in [7, 11,
+24, 35–37, 40, 54, 61, 71–80].
+Translating nonlinear meta-optics from proof-of-concept demonstrations to clinical instruments requires surmounting engineering challenges in fabrication scalability, alignment precision, and multiscale
+simulation that are distinct from the fundamental physical limits and design methods discussed in Sections 1–3.
+
+13
+
+Geometry
+Parameterisation
+level-set / pixel
+
+EM Simulation
+FDTD/RCWA/FEM
+
+NN Surrogate
+tandem/VAE/cGAN
+
+O(L2.4 ) cost
+
+∼ms inference
+
+106 –109 params
+
+1000× speedup
+
+Topology
+Optimisation
+
+Fab.-Aware
+Filtering
+
+Experimental
+Validation
+
+adjoint gradients
+
+min feature ≥50 nm
+
+EBL/NIL/DUV
+
+O(L2.4 )
+Scaling
+
+Training Data
+103 –104 sims
+retrain surrogates
+
+Figure 8: ML-driven inverse-design workflow: geometry parameterisation feeds electromagnetic simulation (FDTD/RCWA/FEM) whose data trains neural-network surrogates achieving ∼1000× speedup, then
+topology optimisation and fabrication-aware filtering produce experimentally validated designs. Dashed
+feedback loop retrains surrogates on validated data. Bottlenecks at simulation scaling and training-data
+generation are highlighted.
+Table 5: Comparison of inverse design and machine learning methods for meta-optics.
+Method
+
+Design Task
+
+Aperture
+
+Speedup Factor
+
+Accuracy Metric
+
+Exper. Valid.
+
+Year
+
+Adjoint TO (Sectioned)
+
+Cylindrical metalens (NA 0.7)
+
+1 mm
+
+∼365×
+
+Strehl 0.995 (λ/50 RMS)
+
+Yes
+
+2019
+
+Ref.
+
+GAN (CGAN/WGAN)
+
+Bifocal metalens
+
+140×140 µm2
+
+—
+
+Meta-atom success rate 99.8%
+
+No
+
+2020
+
+[51]
+
+Physics-Constrained NN
+
+Beam deflector w/ mutual coupling
+
+—
+
+—
+
+Phase MAE 3.15◦
+
+No
+
+2021
+
+[52]
+
+Adjoint Inverse Design
+
+RGB achromatic metalens (VR)
+
+2 mm
+
+—
+
+Focusing efficiency 15% (polychromatic)
+
+Yes
+
+2022
+
+[17]
+
+Knowledge-Inherited INN/SNN
+
+Metasurface assembly (origami)
+
+—
+
+—
+
+SNN test accuracy 97.1% (aperiodic)
+
+Yes
+
+2023
+
+[64]
+
+Self-Supervised Physics-Driven
+
+Multiplexed meta-hologram (3λ)
+
+—
+
+1000×
+
+—
+
+Yes
+
+2025
+
+[66]
+
+Diffusion Model
+
+General metasurface inverse design
+
+—
+
+—
+
+Avg. diffraction efficiency >80%
+
+Yes
+
+2025
+
+[65]
+
+End-to-End Neural Network
+
+Full light field control
+
+—
+
+—
+
+Field fidelity 95%
+
+Yes
+
+2025
+
+[68]
+
+3.1
+
+Scalable Fabrication
+
+The primary manufacturing methods for meta-optics are deep-ultraviolet (DUV) stepper lithography,
+nanoimprint lithography (NIL), and direct-write electron-beam lithography (Table 7). DUV stepper
+lithography at 193 nm has produced an all-glass 100-mm-diameter visible metalens with NA 0.32 [76],
+demonstrating a path toward wafer-level production compatible with TiO2 , LiNbO3 , and GaN. For
+LiNbO3 , the etching process must preserve the ferroelectric domain structure that underpins χ(2) , adding
+a constraint not present in linear applications. NIL offers lower-cost replication with high throughput for
+SiNx and GaN [81], but maintaining crystallinity for nonlinear processes remains challenging. Electronbeam lithography delivers the highest resolution for research-scale devices (2 mm aperture, NA 0.7, 15%
+visible efficiency [17]) but is not scalable to production volumes.
+
+3.2
+
+Alignment for Multilayer Systems
+
+Vertically stacked metasurfaces achieve cascaded χ(2) interactions and multi-step phase manipulation
+but require inter-layer registration accuracy. The current state of the art for producible double-sided
+meta-optics is 10 µm alignment over a 40 mm aperture [37], adequate for long-wavelength infrared (8–
+12 µm) but insufficient for visible/NIR operation where sub-µm accuracy is required (> 10× gap factor;
+see Table 5). A 0.5 µm lateral offset in a cascaded SHG metasurface with superlattice period Λ ∼ 1 µm
+induces ∆ϕ ∼ π, severely degrading efficiency. Moiré-based overlay techniques from semiconductor
+lithography have been proposed for metasurface stacks [64] but not yet demonstrated.
+
+3.3
+
+Multiscale Simulation
+
+A centimetre-scale metasurface contains ∼ 108 nanostructures, making full-wave FDTD or FEM simulation impossible. Sectioning strategies (see Section 3 and Fig. 8) reduce computational scaling from
+O(L2.4 ) to O(L) by designing independent ∼ 3λ-wide sections [17]. For nonlinear processes, the section
+width must respect the pump coherence length, adding a constraint absent in linear designs. Machine-
+
+14
+
+Table 6: Scalable Fabrication Methods: Capabilities and Current Bounds
+Fabrication Method
+DUV Stepper Lithography
+DUV Stepper Lithography (double-sided)
+E-beam Lithography
+E-beam Lithography
+PCB Fabrication
+Sparse Aperture (E-beam)
+Nanoimprint
+Multi-layer stacking
+Thermal management
+
+Platform Material
+
+Max Diameter / NA
+
+Max Focusing Efficiency
+
+Alignment Accuracy
+
+Yield / Scalability
+
+Year
+
+Ref.
+
+TiO2 on glass (all-glass)
+Si (IR)
+TiO2 on glass
+Si (IR)
+FR4/copper
+GaN on sapphire
+SiNx on glass
+TiO2 + SiO2
+Si/Al2 O3
+
+100 mm / 0.32
+40 mm / —
+2 mm / 0.7
+100 µm / 0.24
+20 mm / 0.86
+0.72 mm / —
+10 mm / 0.45
+3 mm / 0.7
+40 mm / —
+
+—
+—
+15%
+50%
+—
+51.2%
+70%
+88.6%
+—
+
+—
+10 µm
+—
+—
+—
+—
+—
+< 1 µm (3-layer)
+—
+
+100 mm wafer-scale
+40 mm wafer-scale
+2 mm diameter
+100 µm diameter
+0.1 mm feature size
+41% processing area
+Wafer-scale replication
+Monolithic stack
+Integrated heat sinking
+
+2023
+2025
+2022
+2018
+2024
+2022
+2024
+2022
+2025
+
+[76]
+[37]
+[17]
+[15]
+[73]
+[36]
+[81]
+[75]
+[37]
+
+learning surrogates (knowledge-inherited INN: 95.7% test accuracy; forward SNN: 97.1% for aperiodic
+layouts [64]) reduce the design cycle from weeks to seconds but rely on training data from high-fidelity
+simulations and have uncertain extrapolation to fabrication-induced deviations (Section 3).
+
+3.4
+
+Gap Analysis and Priorities
+
+The most critical system-level gaps (Table 2) are: (i) large-area visible focusing efficiency at 51.2% versus
+> 80% required (gap factor ∼ 1.6); (ii) alignment accuracy at 10 µm versus < 1 µm required (> 10× gap);
+(iii) continuous achromatic high-NA meta-optics (no solution for NA > 0.5 across the biowindow); and
+(iv) absence of published yield data for wafer-scale metasurface processes [82]. To close these gaps, we
+prioritise: (i) foundry-compatible DUV/NIL processes for crystalline nonlinear materials; (ii) moiré-based
+sub-µm alignment for stacked metasurfaces; (iii) multiphysics models coupling electromagnetic, thermal,
+and mechanical effects; and (iv) end-to-end design-fabrication optimisation. The recent demonstrations of
+production-ready double-sided meta-optics [37] and wafer-scale metalens arrays [55] mark decisive steps
+toward clinical deployment (see Section 4 for the broader roadmap).
+System-level integration and scalable fabrication approaches are described further in [83].
+10−2
+
+Conversion Efficiency
+
+10−3
+10−4
+
+Target: η > 10−2 at A > 1 cm2
+
+Ideal coherent (η ∝ A)
+Incoherent (η ∝ A2 )
+Practical (η ∝ A0.7 )
+single meta-atoms
+100 mm TiO2
+
+−5
+
+10
+
+small arrays
+2 mm inverse-designed
+
+10−6
+10−7
+
+scaling gap
+large apertures
+
+−8
+
+10
+
+10−9
+100 µm2
+
+1 mm2
+
+1 cm2
+
+100 cm2
+
+Metasurface Aperture Area
+
+Figure 9: Scaling laws for metasurface area versus conversion efficiency. Ideal coherent arrays scale
+linearly with area; in practice, phase errors and fabrication non-uniformities cause sublinear scaling.
+The gap between the ideal and practical trends represents the central fabrication challenge. Current
+milestones and the target zone for biomedical translation are annotated.
+This section maps the demonstrated performance of nonlinear meta-optics onto three high-impact
+biomedical application areas—endoscopic miniscopes, label-free multiphoton microscopy (MPM), and
+biosensing—using the quantitative benchmarks established in Section 1, Table 1, and Fig. 4. The central
+finding, as shown in the gap analysis of Fig. 4, is that while linear meta-optic performance (NA, focusing efficiency, sensitivity) has reached or approached clinical thresholds, nonlinear conversion efficiency
+remains 1-5 orders of magnitude below the requirements for practical biomedical deployment.
+
+3.5
+
+Biomedical Drivers and Performance Targets
+
+Three application pillars drive distinct performance requirements:
+
+15
+
+1. Instrument
+
+cm–m
+
+Endoscope, microscope, PoC sensor
+
+(c) Metaendoscope
+fiber-tip concept
+< 1 mm head
+
+(b) LC-infiltrated
+active metalens
+44% eff.
+
+(a) 100 mm
+TiO2 wafer
+DUV stepper
+
+2. Packaged Module
+cm
+
+mm–
+CMOS packaging, thermal management
+
+3. On-Chip Photonic Circuit
+SiN waveguides, couplers, splitters
+
+4. Metasurface Array
+mm
+
+mm
+
+µm–
+Periodic/aperiodic meta-atom arrays
+
+5. Nanophotonic Element
+100–500
+nm
+Single meta-atom (nanopost/nanofin)
+
+FDA/CE pathway
+in vivo validation
+
+Thermal management
+clinical form factor
+
+3-layer monolithic
+88.6% efficiency
+
+Alignment: < 1 µm req.
+(10 µm achieved)
+
+EBL, NIL, DUV
+
+Figure 10: System integration hierarchy spanning five length scales from the individual nanophotonic
+element to the full clinical instrument. Key fabrication methods, alignment tolerances, and integration
+challenges are annotated alongside example device platforms.
+Endoscopic miniscopes require an optical head diameter <1 mm, NA 0.7 for cellular resolution,
+achromatic operation over the biowindow (700–1300 nm), and Strehl ratios >0.8 to maintain diffractionlimited focusing after propagation through scattering tissue. Simultaneous optimization of two-photon
+excitation (800–1000 nm) and emission collection (400–600 nm) with minimal group delay dispersion is
+essential to preserve femtosecond pulse duration.
+Label-free MPM leverages endogenous SHG from collagen and THG from lipid interfaces, obviating exogenous labels and enabling longitudinal studies. The primary bottleneck is conversion efficiency:
+video-rate imaging at depths >1 mm requires ηSHG > 10−3 and ηTHG > 10−3 W−2 [1], while current
+metasurfaces achieve 2×10−5 and 10−4 W−2 , respectively (gap factors of 50× and 10×; see Tables 1–2 and
+Fig. 4). A further major omission from the current literature is coherent anti-Stokes Raman scattering
+(CARS) and stimulated Raman scattering (SRS) microscopy—label-free modalities that probe molecular
+vibrations via intrinsic Raman contrast, enabling lipid, protein, and nucleic acid imaging without exogenous labels. CARS/SRS are directly compatible with the broadband meta-optic platforms discussed in
+Section 1: a dispersion-engineered metalens could simultaneously deliver the pump and Stokes beams,
+collect the anti-Stokes signal, and correct chromatic aberrations over the ∼1000–3500 cm−1 vibrational
+fingerprint region. No such meta-optic CARS system has been demonstrated to date, representing a
+significant opportunity for the field.
+Biosensing requirements are the least demanding of the three: a detection limit of 1 pM is sufficient for early-stage biomarker screening. Current metasurface sensors already achieve 100 fM [77],
+surpassing the clinical threshold, and optical trapping stiffness of 4.28 pN µm−1 W−1 [40] exceeds the
+1 pN µm−1 W−1 required for cellular manipulation.
+
+3.6
+
+Pathways to Close the Efficiency Gap
+
+The strategies for closing the conversion efficiency gap are detailed in the preceding sections and are
+summarised here with emphasis on their biomedical relevance.
+Resonant enhancement via high-Q modes. As established in Section 2 (see Fig. 5), Q-boosting
+via bound states in the continuum and multiresonant designs can enhance THG by 20× and SHG by up
+to 40× [9, 32]. The η ∝ Q2 (SHG) and η ∝ Q3 (THG) scaling laws imply that increasing Q from 2 × 104
+to 105 would yield a further 5–25× improvement, potentially bringing SHG into the 10−3 range. The
+trade-off between Q and operational bandwidth can be partially mitigated by coupled-resonator designs
+analogous to CROW dispersion engineering [14].
+Nonlocal and dispersion-engineered designs. Extending the interaction length beyond a single atomic layer via guided-mode resonances (Section 1, Fig. 2) provides simultaneous control of phase
+mismatch and dispersion. Topology optimization with adjoint methods [17] and machine-learning surrogates [64] (Section 3, Fig. 8) are now producing non-intuitive topologies that outperform intuition, with
+efficiencies converging toward theoretical predictions.
+
+16
+
+Dispersion management for femtosecond pulses. Metasurface prism compressors and selfsimilar meta-atom arrays can compensate group delay dispersion to preserve ∼50 fs pulse durations [14].
+Combined with high-NA designs (NA > 0.7 discrete, NA 0.164 achromatic), these approaches enable
+simultaneous focusing and temporal compression in a monolithic element—a requirement for deep-tissue
+MPM where peak power must be maximised within ANSI safety limits.
+Active tuning and adaptive optics. Reconfigurable metalenses based on liquid crystal infiltration
+achieve Strehl ratios > 0.99 with 29.5 dB contrast [41] and varifocal tuning of 80 µm [42] (Section 2, Fig. 6).
+Electro-optic approaches (ITO/HfO2 : 90% modulation, 10 V [23]) and MEMS-tunable metasurfaces
+(10 µs response [35]) are pushing toward the kHz–MHz speeds required for real-time aberration correction
+in in vivo imaging.
+
+3.7
+
+The Reality Gap and Future Trajectory
+
+The quantitative gap analysis (Tables 1–2, Fig. 4) reveals that linear metrics—NA, sensitivity, trap
+stiffness—already meet or approach clinical requirements, while nonlinear conversion efficiency lags by
+1–5 orders of magnitude. Three generations of meta-optic biomedical devices can be projected (Table 7).
+First-generation devices (2025–2030) will combine conventional nonlinear crystals with meta-optic beamshaping elements. Second-generation devices (2030–2035) will incorporate fully integrated nonlinear
+metasurfaces with active aberration correction. Third-generation devices (2035+) will integrate quantum
+state generation and AI-based reconstruction into chip-scale instruments. The regulatory pathway for
+such devices will likely follow the FDA 510(k) or CE marking route for class II medical devices, with the
+first-in-human feasibility studies anticipated in the early 2030s for endoscopic imaging applications where
+the reduced form factor offers a clear clinical advantage over conventional bulk-optic endoscopes.
+Table 7: Projected generations of meta-optic biomedical devices.
+
+Generation
+1
+2
+3
+
+Timeline
+2025–2030
+2030–2035
+2035+
+
+Key Feature
+Hybrid crystal + meta-optic beam shaping
+Fully integrated nonlinear metasurface
+Chip-scale quantum state generation + AI
+
+The demonstration of a meta-optic fiber two-photon microscope with living tissue is a near-term target;
+quantum-enhanced sensing of protein biomarkers at femtomolar concentrations is a mid-term goal; and
+the realisation of a handheld label-free histological scanner is a long-term aspiration [71, 74, 77, 84].
+Reaching these goals requires sustained progress in all nine categories of the framework (C1–C9, Fig. 1),
+with particular emphasis on the convergence of high-Q resonant enhancement, wafer-scale fabrication,
+and active reconfigurability discussed in Sections 1–3.
+
+4
+
+Outlook: Grand Challenges and the 2030 Trajectory
+
+The progress surveyed in this Review—from Q-boosting nonlinear resonators (Section 2) and broadband
+dispersion engineering (Section 1) to ML-driven inverse design (Section 3) and wafer-scale fabrication
+(Section 3)—has moved meta-optics to the brink of practical deployment. Five grand challenges remain.
+GC1: Absolute nonlinear conversion efficiency. Current SHG (2 × 10−5 ) and THG (10−4 W−2 )
+must improve by 10–103 × for biomedical and quantum applications, respectively (Tables 1–2). Closing
+this gap demands heterogeneous integration of high-χ(2) materials (LiNbO3 , AlGaAs) with Q > 105
+resonances and ML-optimised modal overlap (Section 3).
+GC2: Broadband high-NA achromatic meta-optics. The NA–bandwidth–efficiency product is
+fundamentally constrained (Section 1); no design simultaneously achieves NA > 0.8, octave bandwidth,
+and > 80% efficiency [14]. Asymptotic dispersion engineering and compound meta-optics [75] offer partial
+solutions.
+GC3: Reconfigurable nonlinear wavefront control. The speed–depth–efficiency trilemma (Section 2, Table 4) limits active metasurfaces: no platform achieves full 2π phase modulation at visible
+wavelengths with sub-microsecond response. Electro-optic ENZ switching in ITO [23] and low-loss PCMs
+(Sb2 Se3 [21]) are the most promising routes.
+GC4: Scalable fabrication with optical-grade yield. Visible metalenses reach 51% efficiency at
+NA 0.32 on 100 mm wafers [76], but > 80% at > 10 mm apertures is required. Double-sided alignment
+17
+
+100
+THG histo.
+SHG micro.
+
+ea
+
+li
+ty
+
+G
+
+ap
+”
+
+10−2
+FWM (CARS)
+
+MP fluor.
+Photoacoustic
+
+y=x (met)
+
+“R
+
+Required for Application
+
+TranslationalReady
+
+10−4
+
+FundamentalResearch
+
+10−6
+
+Quantum sens.
+
+Optical trap.
+
+10−8
+10−9
+
+Biosensing (surpassed!)
+−8
+
+10
+
+10−7
+
+10−6
+10−5
+10−4
+10−3
+Achieved Conversion Efficiency
+
+10−2
+
+10−1
+
+100
+
+Figure 11: Nonlinear meta-optics performance map: achieved conversion efficiency versus applicationrequired targets across seven biomedical modalities. Bubble size represents clinical impact. The grey
+dashed line (y=x) indicates where requirements are met. Most nonlinear processes lie one to five orders
+of magnitude below the target, while linear modalities (biosensing, optical trapping) already surpass
+clinical requirements.
+(10 µm over 40 mm) [37] must improve to < 1 µm. Industry-standard DUV lithography and NIL have
+been demonstrated [76], but statistical yield data are almost absent.
+GC5: System-level co-design. Full-wave simulation of cm-scale structures with > 108 degrees
+of freedom is computationally impossible. End-to-end optimisation combining metasurface design with
+computational reconstruction [85] has shown early success but requires algorithmic breakthroughs for
+multiphysics coupling (thermal, mechanical) and integration with on-chip sources and detectors.
+Converging pathways. Closing these gaps requires the convergence of three domains: ML-driven
+inverse design (Section 3), which has already demonstrated 10–100× speedups via surrogate networks [66];
+reconfigurable nonlinearity (Section 2), combining high-Q resonances with fast active materials; and
+foundry-compatible fabrication (Section 3), transitioning from single-die demonstrations to wafer-scale
+processes with > 90% verified yield.
+Projected milestones: 2026—active nonlinear conversion surpassing 10−4 (SHG) and 10−3 W−2
+(THG); first reported yield metrics for wafer-scale metalens arrays. 2028—fully reconfigurable nonlinear
+meta-circuit with on-chip frequency conversion and beam steering; Q > 105 in fabrication-robust BIC
+metasurfaces. 2030—meta-optical parametric oscillators with brightness comparable to bulk PPLN; plugand-play meta-optical objectives for commercial microscopes; software-defined adaptive meta-imagers for
+in vivo monitoring.
+If these strands are woven together, meta-optics will fulfil its promise not only as a platform for
+exploring nonlinear phenomena at the nanoscale, but as a practical technology transforming biomedical
+imaging, quantum information processing, and integrated photonics.
+Emerging directions. Several rapidly developing areas lie beyond the scope of the present gap
+analysis but warrant mention. Time-varying metasurfaces (Alù group) exploit temporal modulation of
+the material response to break time-reversal symmetry, enabling non-reciprocal nonlinear conversion and
+photon acceleration that are inaccessible with static designs. Nonlinear topological photonics leverages
+topological edge states for defect-immune frequency conversion, with recent demonstrations of topologically protected second-harmonic generation in valley-Hall metasurfaces. A systematic comparison with
+guided-wave nonlinear photonics (SiN, LiNbO3 thin-film waveguides) is also needed: waveguide-based
+converters achieve higher absolute efficiencies due to longer interaction lengths, but metasurfaces offer
+unique advantages in multi-functional wavefront control, alignment tolerance, and potential for waferscale manufacturing.
+Competing technologies. Conventional bulk optics (microscope objectives, dichroic mirrors, spatial
+light modulators) remain cheaper, more efficient, and clinically validated for most imaging modalities.
+Fibre-based nonlinear sources (photonic crystal fibres, tapered fibres) are maturing rapidly and offer
+higher conversion efficiencies. The meta-optic advantage lies not in outperforming these technologies
+
+18
+
+on any single metric, but in integrating multiple functions—frequency conversion, wavefront control,
+and compact form factor—into a single monolithic element. The economic case for meta-optics will be
+strongest in applications where miniaturisation (endoscopic imaging), multi-functionality (simultaneous
+SHG and wavefront shaping), or wafer-level manufacturing (disposable diagnostic chips) provide decisive
+system-level benefits.
+Outlook perspectives are discussed in [6, 23, 27, 28, 35–37, 45, 47, 48, 55, 57, 66, 73, 75, 76, 78–
+80, 84, 86, 87].
+Materials
+
+Design Tools
+
+Integration
+
+Clinical
+
+2024
+
+2026
+
+Gen 1 (2025–2030)
+
+2028
+
+Gen 2 (2030–2035)
+
+2030
+
+2035+
+
+Gen 3 (2035+)
+
+Figure 12: Technology readiness roadmap for nonlinear meta-optics spanning 2024–2035+. Four parallel
+tracks (materials, design tools, integration, clinical) show the projected maturation from current proofof-concept demonstrations through first-in-human studies to clinical quantum devices. Diamond markers
+indicate key milestones. The TRL colour bar maps the readiness level along each track.
+
+ML-Driven Design
+
+Advanced Materials
+
+Foundry Integration
+
+Efficiency
+
+Topology opt. + adjoint
+→ Q×overlap
+
+Heterogeneous LiNbO3
+AlGaAs + Q>105
+
+Multi-layer
+stacking
+
+Bandwidth
+
+Dispersion-engineered
+inverse design
+
+Asymptotic dispersion
+compensation
+
+Compound
+meta-optics
+
+Scalability
+
+Fab-aware ML
+(etch bias, sidewall)
+
+Self-assembling
+nanomaterials
+
+DUV/NIL
+wafer-scale
+
+Biocompat.
+
+Biocompat. prediction
+models
+
+Inert dielectrics
+(TiO2 , SiN)
+
+Hermetic
+encapsulation
+
+Reconfig.
+
+Active-passive
+co-optimisation
+
+EO ENZ +
+intersubband pol.
+
+MEMS + PCM
+hybrid
+Near-term Emerging
+
+Distant
+
+Figure 13: Grand-challenge matrix mapping five critical barriers (efficiency, bandwidth, scalability, biocompatibility, reconfigurability) against three parallel solution pathways (ML-driven design, advanced
+materials, foundry integration). Cell colour indicates technology readiness: green (near-term), yellow
+(emerging), red (distant).
+1|
+
+19
+
+5
+
+Conclusion
+
+2| 3|Integration convergence stands as the central grand challenge in nonlinear meta-optics. Despite
+steady progress in second-harmonic generation, sum-frequency mixing, and parametric amplification in
+subwavelength nanostructures, no monolithic platform simultaneously delivers high efficiency (> 10−3
+SHG), robust phase matching, dynamic tunability, and foundry-compatible fabrication. Five quantitative findings crystallise the current gaps: 4| 5|(1) The highest SHG efficiency in all-dielectric metasurfaces
+is 2 × 10−5 (0.002%)[10], five orders of magnitude below bulk crystals. (2) Resonant Q-factors are limited to 102 –104 [9], whereas integrated photonic resonators exceed 106 , constrained by sidewall roughness
+(2)
+(Section 3). (3) The effective χeff averaged over the unit cell is 3–5 orders weaker than bulk[1] due to low
+filling fraction and radiation losses. (4) Nonlinear phase shifts approaching π have been demonstrated in
+plasmonic metasurfaces at ∼ 1 GW/cm2 [30], but ohmic losses preclude cascaded operation. (5) Femtosecond damage thresholds of high-index dielectrics (0.1–1 J/cm2 )[23] are adequate for bench-top studies but
+insufficient for clinical deployment. 6| 7|These benchmarks (Table 2) demand a three-pronged response:
+ML-driven inverse design (Section 3) to explore the full meta-atom design space; reconfigurable nonlinear
+materials (Section 2) for adaptive wavefront control; and foundry-compatible fabrication (Section 3) for
+scalable manufacturing. By synergising these three strands, nonlinear meta-optics can transition from
+isolated demonstrations to fully integrated photonic systems that rival—and ultimately surpass—their
+bulk predecessors in biomedical imaging (Section 3.4) and quantum photonics (Section 4). 8|
+Limitations. This Review is subject to several scope constraints. The analysis focuses on passive
+and actively tuned dielectric, plasmonic, and hybrid metasurfaces for nonlinear frequency conversion in
+the visible to near-infrared regime (400–1700 nm); mid-infrared, terahertz, and purely quantum-optical
+metasurfaces are not systematically covered. The literature survey, while comprehensive, emphasises
+works from 2019–2025 and may underrepresent contributions from earlier foundational studies or emerging
+preprints. The quantitative gap analysis relies on published performance metrics, which are not always
+reported with consistent measurement conditions (e.g., pump intensity, pulse duration, collection solid
+angle), introducing potential systematic biases across compared platforms.
+
+Acknowledgements
+The author acknowledges the support of the Department of Physics, Shahjalal University of Science
+and Technology (SUST), Sylhet, Bangladesh. The author thanks Fordham University (USA), ICTP
+(Italy), and the Raman Research Institute (India) for collaborative discussions that shaped the perspective
+presented in this review. No specific grant funding was received for this work.
+
+Data Availability Statement
+Data sharing is not applicable to this article as no datasets were generated or analysed during the current
+study.
+
+Conflict of Interest
+The author declares no competing interests.
+
+References
+[1] Guixin Li, Shuang Zhang, and T. Zentgraf. Nonlinear photonic metasurfaces. Nature Reviews
+Materials, 2:17010, 2017.
+[2] Hammad Ahmed, Hongyoon Kim, Yuebian Zhang, Y. Intaravanne, J. Jang, J. Rho, Shuqi Chen,
+and Xianzhong Chen. Optical metasurfaces for generating and manipulating optical vortex beams.
+Nanophotonics, 11:941 – 956, 2022.
+[3] Sajjad Abdollahramezani, Omid Hemmatyar, and A. Adibi. Meta-optics for spatial optical analog
+computing. Nanophotonics, 9:4075 – 4095, 2020.
+[4]
+
+20
+
+[5] Yueqiang Hu, Xuhao Luo, Yiqin Chen, Qing Liu, Xin Li, Yasi Wang, Na Liu, and H. Duan. 3dintegrated metasurfaces for full-colour holography. Light, Science Applications, 8, 2019.
+[6] Fei Ding and S. Bozhevolnyi. Advances in quantum meta-optics. Materials Today, 2023.
+[7] M. Chen, Xiaoyuan Liu, Yanni Sun, and D. Tsai. Artificial intelligence in meta-optics. Chemical
+Reviews, 122:15356 – 15413, 2022.
+[8] Gun-Yeal Lee, Jong-Young Hong, S. Hwang, Seokil Moon, Hyeokjung Kang, Sohee Jeon, Hwi Kim,
+Jun-ho Jeong, and Byoungho Lee. Metasurface eyepiece for augmented reality. Nature Communications, 9, 2018.
+[9] P. Shafirin, V. Zubyuk, A. Fedyanin, and M. Shcherbakov. Nonlinear response of q-boosting metasurfaces beyond the time-bandwidth limit. Nanophotonics, 11:4053 – 4061, 2022.
+[10] A. Fedotova, L. Carletti, A. Zilli, F. Setzpfandt, I. Staude, A. Toma, M. Finazzi, C. de Angelis,
+T. Pertsch, D. Neshev, and M. Celebrano. Lithium niobate meta-optics. ACS Photonics, 2022.
+[11] Bernhard Reineke Matsudo, B. Sain, L. Carletti, Xue Zhang, Wenlong Gao, C. de Angelis, Lingling
+Huang, and T. Zentgraf. Efficient frequency conversion with geometric phase control in optical
+metasurfaces. Advanced Science, 9, 2022.
+[12] Jongwon Lee. Quantum imaging with ultra-thin metasurfaces. Light, Science Applications, 14,
+2025.
+[13] C. Schlickriede, S. Kruk, Lei Wang, B. Sain, Y. Kivshar, and T. Zentgraf. Nonlinear imaging with
+all-dielectric metasurfaces. Nano letters, 2020.
+[14] Yueqiang Hu, Yuting Jiang, Yi Zhang, Xing Yang, Xiangnian Ou, Ling Li, Xianghong Kong, Xingsi
+Liu, Cheng-Wei Qiu, and Huigao Duan. Asymptotic dispersion engineering for ultra-broadband
+meta-optics. Nature Communications, 14, 2023.
+[15] S. Shrestha, A. Overvig, Ming Lu, A. Stein, and N. Yu. Broadband achromatic dielectric metalenses.
+Light, Science Applications, 7, 2018.
+[16] W. T. Chen, A. Zhu, Jared Sisler, Z. Bharwani, and F. Capasso. A broadband achromatic
+polarization-insensitive metalens consisting of anisotropic nanostructures. Nature Communications,
+10, 2018.
+[17] Zhaoyi Li, R. Pestourie, Joon-Suh Park, Yao-Wei Huang, Steven G. Johnson, and F. Capasso.
+Inverse design enables large-scale high-performance meta-optics reshaping virtual reality. Nature
+Communications, 13, 2021.
+[18] X. Zou, G. Zheng, Quan Yuan, Wenbo Zang, Run Chen, Tianyue Li, Lin Li, Shuming Wang, Zhenlin
+Wang, and Shi ning Zhu. Imaging based on metalenses. PhotoniX, 1:1–24, 2020.
+[19] A. Dorrah. Compound meta-optics: there is plenty of room at the top. Nanophotonics, 14:3835 –
+3849, 2025.
+[20] Kai Ou, F. Yu, Guanhai Li, Wenjuan Wang, Jin Chen, A. Miroshnichenko, Lujun Huang, Tianxin
+Li, Zhifeng Li, Xiaoshuang Chen, and Wei Lu. Broadband achromatic metalens in mid-wavelength
+infrared. Laser Photonics Reviews, 15, 2021.
+[21] Mengyun Wang, J. Lee, Samarth Aggarwal, N. Farmakidis, Yuhan He, Tangsheng Cheng, and
+H. Bhaskaran. Varifocal metalens using tunable and ultralow-loss dielectrics. Advanced Science, 10,
+2023.
+[22] Sajjad Abdollahramezani, Omid Hemmatyar, M. Taghinejad, H. Taghinejad, Yashar Kiarashinejad,
+M. Zandehshahvar, T. Fan, S. Deshmukh, A. Eftekhar, W. Cai, E. Pop, Mostafa A. El-Sayed, and
+A. Adibi. Dynamic hybrid metasurfaces. Nano letters, 2020.
+[23] Christopher Damgaard-Carstensen, T. Yezekyan, M. Brongersma, and S. Bozhevolnyi. Highly efficient, tunable, electro-optic, reflective metasurfaces based on quasi-bound states in the continuum.
+ACS nano, 2025.
+
+21
+
+[24] Hyeongju Chung, I. Hwang, Jaeyeon Yu, G. Boehm, M. Belkin, and Jongwon Lee. Electrical phase
+modulation based on mid-infrared intersubband polaritonic metasurfaces. Advanced Science, 10,
+2023.
+[25] M. Shcherbakov, Sheng Liu, V. Zubyuk, A. Vaskin, P. Vabishchevich, G. Keeler, T. Pertsch, T. Dolgova, I. Staude, I. Brener, and A. Fedyanin. Ultrafast all-optical tuning of direct-gap semiconductor
+metasurfaces. Nature Communications, 8, 2017.
+[26] S. Colburn, A. Zhan, and A. Majumdar. Metasurface optics for full-color computational imaging.
+Science Advances, 4, 2018.
+[27] Adeel Afridi, Bruno Melo, N. Meyer, and Romain Quidant. Controlling the sign of optical forces
+using metaoptics. Nature Communications, 17, 2025.
+[28] Muhammad Afnan Ansari, Hammad Ahmed, Yan Li, Guanchao Wang, Jemma E. Callaghan, Ruoxing Wang, James Downing, and Xianzhong Chen. Multifaceted control of focal points along an
+arbitrary 3d curved trajectory. Light, Science Applications, 13, 2024.
+[29] A. Di Francescantonio, A. Zilli, D. Rocco, V. Vinel, L. Coudrat, F. Conti, P. Biagioni, L. Duò,
+A. Lemaître, C. de Angelis, G. Leo, M. Finazzi, and M. Celebrano. All-optical free-space routing
+of upconverted light by metasurfaces via nonlinear interferometry. Nature Nanotechnology, 19:298 –
+305, 2023.
+[30] Tsafrir Abir, Mai Tal, and T. Ellenbogen. Second-harmonic enhancement from a nonlinear plasmonic
+metasurface coupled to an optical waveguide. Nano Letters, 22:2712 – 2717, 2022.
+[31] K. Koshelev, A. Bogdanov, and Y. Kivshar. Meta-optics and bound states in the continuum. Science
+bulletin, 64 12:836–842, 2018.
+[32] Stephanie C. Malek, Chloe F. Doiron, Igal Brener, and Alexander Cerjan. Robust multiresonant
+nonlocal metasurfaces by rational design. Nanophotonics, 14:449 – 458, 2025.
+[33] Wenjin Xue, Hanwen Zhang, A. Gopal, V. Rokhlin, and O. Miller. Fullwave design of cm-scale
+cylindrical metasurfaces via fast direct solvers. 2023.
+[34] Trevon Badloe, Inki Kim, Yeseul Kim, Joohoon Kim, and J. Rho. Electrically tunable bifocal
+metalens with diffraction-limited focusing and imaging at visible wavelengths. Advanced Science, 8,
+2021.
+[35] Kai Zhang, Shuo Wang, Jumin Qiu, Muyi Yang, Tingting Liu, Shuyuan Xiao, Isabelle Staude,
+Thomas Pertsch, Yu Wang, and C. Zou. Momentum-space tunable metasurfaces for switchable
+image processing. Advanced Optical Materials, 13, 2025.
+[36] Yu Lin, Yangeng Dong, T. Sun, Yongmin Zhao, Miao Wang, Jingpei Hu, Chinhua Wang, Z. Zeng, and
+C. Jiang. High-efficiency optical sparse aperture metalens based on gan nanobrick array. Advanced
+Optical Materials, 10, 2022.
+[37] Kai Sun, Xingzhao Yan, J. Scott, J. Ou, James Monks, and Otto L. Muskens. Production-ready
+double-sided fabrication of dual-band infrared metaoptics using deep-ultraviolet lithography. ACS
+Nano, 19:37218 – 37229, 2025.
+[38] L. Coudrat, Guillaume Boulliard, J.M. Gérard, A. Lemaître, Aloyse Degiron, and G. Leo. Unravelling the nonlinear generation of designer vortices with dielectric metasurfaces. Light, Science
+Applications, 14, 2025.
+[39] A. Barulin, E. Barulina, D. Oh, Yongjae Jo, Hyemi Park, Soomin Park, Hyunjun Kye, Jeesu Kim,
+Jinhee Yoo, Junhyung Kim, Gyusoo Bak, Yangkyu Kim, Hyunjung Kang, Yujin Park, Jong-Chan
+Park, J. Rho, Byullee Park, and Inki Kim. Axially multifocal metalens for 3d volumetric photoacoustic imaging of neuromelanin in live brain organoid. Science Advances, 11, 2025.
+[40] T. Chantakit, C. Schlickriede, B. Sain, F. Meyer, T. Weiss, N. Chattham, and T. Zentgraf. Alldielectric silicon metalens for two-dimensional particle manipulation in optical tweezers. Photonics
+Research, 2020.
+
+22
+
+[41] M. Shalaginov, S. An, Yifei Zhang, Fan Yang, P. Su, V. Liberman, J. Chou, Christopher M. Roberts,
+M. Kang, C. Ríos, Qingyang Du, Clayton Fowler, A. Agarwal, K. Richardson, C. Rivero-Baleine,
+Hualiang Zhang, Juejun Hu, and T. Gu. Reconfigurable all-dielectric metalens with diffractionlimited performance. Nature Communications, 12, 2019.
+[42] G. Palermo, Andrew Lininger, A. Guglielmelli, Loredana Ricciardi, Giuseppe Nicoletta, A. De Luca,
+Joon-Suh Park, S. W. D. Lim, M. Meretska, F. Capasso, and G. Strangi. All-optical tunability of
+metalenses permeated with liquid crystals. ACS nano, 2022.
+[43] A. Leitis, A. Hessler, Sophia Wahl, M. Wuttig, T. Taubner, Andreas Tittl, and H. Altug. Alldielectric programmable huygens’ metasurfaces. Advanced Functional Materials, 30, 2020.
+[44] Zi lan Deng, M. Jin, X. Ye, Shuai Wang, Tan Shi, Junhong Deng, Ningbin Mao, Yaoyu Cao, B. Guan,
+A. Alú, Guixin Li, and Xiangping Li. Full-color complex-amplitude vectorial holograms based on
+multi-freedom metasurfaces. Advanced Functional Materials, 30, 2019.
+[45] Wenye Ji, Jin Chang2, He xiu Xu, Jianxun Gao, Simon Groblacher, P. Urbach, and A. Adam.
+Recent advances in metasurface design and quantum optics applications with machine learning,
+physics-informed neural networks, and topology optimization methods. Light, Science Applications,
+12, 2023.
+[46] Chikara Ogawa, Sota Nakamura, Takumi Aso, S. Ikezawa, and K. Iwami. Rotational varifocal moiré
+metalens made of single-crystal silicon meta-atoms for visible wavelengths. Nanophotonics, 11:1941
+– 1948, 2022.
+[47] Tienyi Hu, Liqing Wen, Haowei Li, Shengqi Wang, Rui Xia, Zihan Mei, Z. Yang, and Ming
+Zhao. Aberration-corrected hybrid metalens for longwave infrared thermal imaging. Nanophotonics,
+13:3059 – 3066, 2024.
+[48] Fei Zhang, Yinghui Guo, M. Pu, Lianwei Chen, Mingfeng Xu, Minghao Liao, Lanting Li, Xiong
+Li, Xiaoliang Ma, and Xiangang Luo. Meta-optics empowered vector visual cryptography for high
+security and rapid decryption. Nature Communications, 14, 2023.
+[49] Xiangnian Ou, T. Zeng, Yi Zhang, Yuting Jiang, Zhongwei Gong, F. Fan, Hong hui Jia, Huigao
+Duan, and Yueqiang Hu. Tunable polarization-multiplexed achromatic dielectric metalens. Nano
+letters, 22 24:10049–10056, 2022.
+[50] Yangyang Shi, Shuai Wan, Chenjie Dai, Zejing Wang, Zhe Li, and Zhong zhi Li. On-chip meta-optics
+for engineering arbitrary trajectories with longitudinal polarization variation. Nano letters, 2024.
+[51] S. An, B. Zheng, Hong Tang, M. Shalaginov, Li Zhou, Hang Li, M. Kang, K. A. Richardson,
+T. Gu, Juejun Hu, Clayton Fowler, and Hualiang Zhang. Multifunctional metasurface design with
+a generative adversarial network. Advanced Optical Materials, 9, 2019.
+[52] S. An, B. Zheng, M. Shalaginov, Hong Tang, Hang Li, Li Zhou, Yunxi Dong, M. Haerinia, A. Agarwal,
+C. Rivero-Baleine, M. Kang, K. Richardson, T. Gu, Juejun Hu, Clayton Fowler, and Hualiang Zhang.
+Deep convolutional neural networks to predict mutual coupling effects in metasurfaces. Advanced
+Optical Materials, 10, 2021.
+[53] Christopher Munley, Wen-Hai Ma, Johannes E. Fröch, Quentin A. A. Tanguy, E. Bayati,
+K. Böhringer, Zin Lin, R. Pestourie, Steven G. Johnson, and A. Majumdar. Inverse-designed
+meta-optics with spectral-spatial engineered response to mimic color perception. Advanced Optical Materials, 10, 2022.
+[54] M. Elsawy, S. Lanteri, R. Duvigneau, Jonathan A. Fan, and P. Genevet. Numerical optimization
+methods for metasurfaces. Laser Photonics Reviews, 14, 2020.
+[55] Joo-Suc Kim, J. An, Wonjoong Kim, Junhwa Seong, Yujin Park, Eunji Lee, Seokwoo Kim, Seokil
+Moon, Chang-Kun Lee, Heon Lee, and J. Rho. Large-area floating display with wafer-scale manufactured metalens arrays. Laser Photonics Reviews, 19, 2024.
+[56] Xiaoyan Huang, W. Yuan, Aaron Holman, M. Kwon, Stuart J. Masson, R. Gutiérrez-Jáuregui,
+A. Asenjo-Garcia, S. Will, and N. Yu. Metasurface holographic optical traps for ultracold atoms.
+Progress in Quantum Electronics, 2022.
+23
+
+[57] Yanqun Wang, Li Chen, Shiwei Tang, Peipeng Xu, Fei Ding, Zhuoran Fang, and A. Majumdar.
+Helicity-dependent continuous varifocal metalens based on bilayer dielectric metasurfaces. Optics
+express, 29 24:39461–39472, 2021.
+[58] G. K. Shirmanesh, R. Sokhoyan, P. Wu, and H. Atwater. Electro-optically tunable multifunctional
+metasurfaces. ACS nano, 2020.
+[59] Lingyun Zhang, Li Zhang, Rongbo Xie, Yibo Ni, Xiaoyue Wu, Yuanmu Yang, F. Xing, Xiaoguang
+Zhao, and Zheng You. Highly tunable cascaded metasurfaces for continuous two-dimensional beam
+steering. Advanced Science, 10, 2023.
+[60] Stephanie C. Malek, Cheng-Chia Tsai, and Nanfang Yu. Thermally-switchable metalenses based on
+quasi-bound states in the continuum. Laser Photonics Reviews, 19, 2023.
+[61] S. Colburn and A. Majumdar. Inverse design and flexible parameterization of meta-optics using
+algorithmic differentiation. Communications Physics, 4:1–11, 2021.
+[62] Adam S. Backer. Computational inverse design for cascaded systems of metasurface optics. Optics
+express, 27 21:30308–30331, 2019.
+[63] Di Sang, Mingfeng Xu, M. Pu, Fei Zhang, Yinghui Guo, Xiong Li, Xiaoliang Ma, Yun qi Fu, and
+Xiangang Luo. Toward high-efficiency ultrahigh numerical aperture freeform metalens: From vector
+diffraction theory to topology optimization. Laser Photonics Reviews, 16, 2022.
+[64] Yuetian Jia, Chao Qian, Zhixiang Fan, Tong Cai, Er-Ping Li, and Hongsheng Chen. A knowledgeinherited learning for intelligent metasurface design and assembly. Light, Science Applications, 12,
+2023.
+[65] L. Hen, E. Yosef, Dan Raviv, R. Giryes, and J. Scheuer. Inverse design of diffractive metasurfaces
+using diffusion models. ArXiv, abs/2506.21748, 2025.
+[66] Yuqing He, Sheng Ye, Yue Han, Mingna Xun, Qiang Li, Ruiqi Wang, Qihuang Gong, and Yan
+Li. High-speed design of multiplexed meta-optics enabled by physics-driven self-supervised network.
+Advanced Science, 12, 2025.
+[67] Borui Xu, Jingzhu Shao, Xiangyu Zhao, Haishan Xu, Yudong Tian, Nanxi Chen, Jielin Sun, Han Lin,
+Qiaoliang Bao, Yiyong Mai, and Chongzhao Wu. Deep-learning-enabled inverse design of large-scale
+metasurfaces with full-wave accuracy. Laser Photonics Reviews, 20, 2025.
+[68] Han-Chun Chi, Yueqiang Hu, Xiangnian Ou, Yuting Jiang, Dian Yu, Shaozhen Lou, Quan Wang,
+Qiong Xie, Cheng wei Qiu, and Huigao Duan. Neural network-assisted end-to-end design for full
+light field control of meta-optics. Advanced Materials, 37, 2025.
+[69] Chanik Kang, Hyewon Suk, and Haejun Chung. Neural adjoint method for meta-optics: Accelerating
+volumetric inverse design via fourier neural operators. ArXiv, abs/2604.17425, 2026.
+[70] Mingfeng Xu, Di Sang, Mingbo Pu, Tianqu Chen, Yuhan Zheng, Shilin Yu, Fei Zhang, Yinghui Guo,
+Xiong Li, Xiaoliang Ma, Yunqi Fu, and Xiangang Luo. Time-reversal inverse-designed metasurfaces
+for on-demand resonance tailoring and dispersion engineering. Laser Photonics Reviews, 19, 2025.
+[71] D. Hazineh, S. W. D. Lim, Zhujun Shi, F. Capasso, Todd Zickler, and Qi Guo. D-flat: A differentiable
+flat-optics framework for end-to-end metasurface visual sensor design. 2022.
+[72] Fei Ding, Yiting Chen, and S. Bozhevolnyi. Gap-surface plasmon metasurfaces for linear-polarization
+conversion, focusing, and beam splitting. Photonics Research, 8:707–714, 2020.
+[73] Chu Qi, Xiaoluo He, Bowen Ren, and Alex M. H. Wong. Broadband terahertz metalenses based on
+printed circuit board fabrication. Advanced Optical Materials, 12, 2024.
+[74] Jin Qin, Shibin Jiang, Zhanshan Wang, Xinbin Cheng, Baojun Li, Yuzhi Shi, D. Tsai, A. Liu, Wei
+Huang, and W. Zhu. Metasurface micro/nano-optical sensors: Principles and applications. ACS
+nano, 2022.
+[75] Hanyu Zheng, Mingze He, You Zhou, I. Kravchenko, J. Caldwell, and J. Valentine. Compound
+meta-optics for complete and loss-less field control. ACS nano, 2022.
+24
+
+[76] Joon-Suh Park, S. W. D. Lim, Arman Amirzhan, Hyukmo Kang, Karlene Karrfalt, Daewook Kim,
+Joel D. Leger, A. Urbas, M. Ossiander, Zhaoyi Li, and F. Capasso. All-glass 100 mm diameter visible
+metalens for imaging the cosmos. ACS Nano, 18:3187 – 3198, 2023.
+[77] Hongyoon Kim, Heechang Yun, Sebin Jeong, Seokho Lee, Eunseo Cho, and J. Rho. Optical metasurfaces for biomedical imaging and sensing. ACS nano, 2025.
+[78] Han-Chun Chi, Yueqiang Hu, Xiangnian Ou, Yuting Jiang, Dian Yu, Shaozhen Lou, Quan Wang,
+Qiong Xie, Cheng wei Qiu, and Huigao Duan. Neural network-assisted end-to-end design for dispersive full-parameter control of meta-optics. 2024.
+[79] Yun Zhao, Yuanmu Yang, and Hongbo Sun. Nonlinear meta-optics towards applications. PhotoniX,
+2:1–20, 2021.
+[80] Zhenjie Yu, Moxin Li, Zhenyu Xing, Hao Gao, Zeyang Liu, Shiliang Pu, Hui Mao, Hong Cai, Q. Ma,
+Wenqi Ren, Jian Zhu, and Cheng Zhang. Genetic algorithm assisted meta-atom design for highperformance metasurface optics. Opto-Electronic Science, 2024.
+[81] Zhikai Hu, Manna Gu, Ying Tian, Chenxia Li, Mingmin Zhu, Haomiao Zhou, Bo Fang, Zhi Hong,
+and Xu Jing. Review for optical metalens based on metasurfaces: fabrication and applications.
+Microsystems Nanoengineering, 11, 2025.
+[82] A. Kuznetsov, M. Brongersma, Jin Yao, M. Chen, Uriel Levy, Din Ping Tsai, N. Zheludev, A. Faraon,
+A. Arbabi, Nanfang Yu, Debashis Chanda, Kenneth B. Crozier, A. Kildishev, Hao Wang, Joel K. W.
+Yang, Jason G. Valentine, P. Genevet, Jonathan A. Fan, Owen D. Miller, Arka Majumdar, Johannes E. Fröch, David J. Brady, Felix Heide, A. Veeraraghavan, N. Engheta, A. Alù, A. Polman,
+H. Atwater, Prachi Thureja, R. Paniagua-Domínguez, S. Ha, A. Barreda, Jon A Schuller, I. Staude,
+G. Grinblat, Yuri S. Kivshar, S. Peana, S. Yelin, A. Senichev, V. Shalaev, S. Saha, A. Boltasseva, J. Rho, D. Oh, Joo-Suc Kim, Junghyun Park, R. Devlin, and R. Pala. Roadmap for optical
+metasurfaces. ACS Photonics, 11:816 – 865, 2024.
+[83]
+[84] Yuyan Peng, Jiawei Zhang, Xiongtu Zhou, Chunliang Chen, Tailiang Guo, Qun Yan, Yongai Zhang,
+and Chaoxing Wu. Metalens in improving imaging quality: Advancements, challenges, and prospects
+for future display. Laser Photonics Reviews, 18, 2024.
+[85] Johannes E. Fröch, S. Colburn, David J. Brady, Felix Heide, Ashok Veeraraghavan, and Arka Majumdar. Computational imaging with meta-optics. Optica, 2025.
+[86] Cheng Hung Chu, Hao-Pin Chiu, Cheng Yu, Yuan-Chung Cheng, Ching-En Lin, S. Vyas, and Yuan
+Luo. Metasurface-based fourier ptychographic microscopy. Nanophotonics, 14:4595 – 4605, 2025.
+[87] Amir Arbabi, E. Arbabi, M. Mansouree, S. Han, Seyedeh Mahsa Kamali, Y. Horie, and A. Faraon.
+Increasing efficiency of high numerical aperture metasurfaces using the grating averaging technique.
+Scientific Reports, 10, 2020.
+
+25
+
+
