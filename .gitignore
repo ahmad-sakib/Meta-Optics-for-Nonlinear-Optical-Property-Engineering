@@ -10,3 +10,6 @@
 *.nav
 *.snm
 *.vrb
+*.tex.bak
+*.tex
+
