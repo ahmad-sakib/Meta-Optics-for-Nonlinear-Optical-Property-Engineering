@@ -12,4 +12,6 @@
 *.vrb
 *.tex.bak
 *.tex
+*.text
+**/main_text.txt
 
